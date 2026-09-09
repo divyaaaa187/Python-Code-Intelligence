@@ -1,0 +1,3312 @@
+repo,path,func_name,code,docstring,functions,parameters,local_variables,function_calls,imports,loops,conditions,return_statements,recursive,time_complexity,space_complexity,algorithm,has_loop,has_nested_loop,has_recursion,has_sorting,has_binary_search,has_linear_search,has_accumulation,loop_count,max_loop_depth,recursive_functions,sorting_detected,binary_search_detected,growing_data_structure,comprehension_detected,error,generated_documentation,function_correct,parameters_correct,algorithm_correct,complexity_correct,overall_correct
+Terrance/SkPy,skpy/conn.py,SkypeEndpoint.subscribe,"def subscribe(self):
+        """"""
+        Subscribe to contact and conversation events.  These are accessible through :meth:`getEvents`.
+        """"""
+        self.conn(""POST"", ""{0}/users/ME/endpoints/{1}/subscriptions"".format(self.conn.msgsHost, self.id),
+                  auth=SkypeConnection.Auth.RegToken,
+                  json={""interestedResources"": [""/v1/threads/ALL"",
+                                                ""/v1/users/ME/contacts/ALL"",
+                                                ""/v1/users/ME/conversations/ALL/messages"",
+                                                ""/v1/users/ME/conversations/ALL/properties""],
+                        ""template"": ""raw"",
+                        ""channelType"": ""httpLongPoll""})
+        self.subscribed = True",Subscribe to contact and conversation events.  These are accessible through :meth:`getEvents`.,['subscribe'],['self'],[],"['conn', 'format']",[],0.0,0.0,0.0,False,O(1) - no loops or recursion detected,O(1) - no input-sized auxiliary structure detected,Basic Processing,False,False,False,False,False,False,False,0.0,0.0,[],False,False,False,False,,"
+============================================================
+             PYTHON CODE INTELLIGENCE REPORT
+============================================================
+
+1. CODE OVERVIEW
+------------------------------------------------------------
+The provided Python code contains 1 function(s).
+
+Function(s):
+subscribe
+
+
+2. SOURCE CODE
+------------------------------------------------------------
+def subscribe(self):
+        """"""
+        Subscribe to contact and conversation events.  These are accessible through :meth:`getEvents`.
+        """"""
+        self.conn(""POST"", ""{0}/users/ME/endpoints/{1}/subscriptions"".format(self.conn.msgsHost, self.id),
+                  auth=SkypeConnection.Auth.RegToken,
+                  json={""interestedResources"": [""/v1/threads/ALL"",
+                                                ""/v1/users/ME/contacts/ALL"",
+                                                ""/v1/users/ME/conversations/ALL/messages"",
+                                                ""/v1/users/ME/conversations/ALL/properties""],
+                        ""template"": ""raw"",
+                        ""channelType"": ""httpLongPoll""})
+        self.subscribed = True
+
+
+3. FUNCTION DESCRIPTION
+------------------------------------------------------------
+The detected function(s) are:
+
+subscribe
+
+The detected processing pattern is:
+
+Basic Processing
+
+
+4. INPUT PARAMETERS
+------------------------------------------------------------
+self
+
+
+5. FUNCTION CALLS
+------------------------------------------------------------
+conn, format
+
+
+6. IMPORTS
+------------------------------------------------------------
+No imports detected.
+
+
+7. CODE STRUCTURE
+------------------------------------------------------------
+Loops detected: 0
+Conditions detected: 0
+Return statements: 0
+Recursive: No
+
+
+8. ALGORITHM / PROCESSING PATTERN
+------------------------------------------------------------
+Basic Processing
+
+Explanation:
+The code performs basic operations without detected loops, recursion, or specialized algorithmic patterns.
+
+
+9. INPUT → PROCESSING → OUTPUT
+------------------------------------------------------------
+INPUT:
+The program receives self as input.
+
+PROCESSING:
+The program processes the input using the detected 'Basic Processing' pattern.
+
+OUTPUT:
+The code performs processing and uses function calls to produce or display results.
+
+
+10. HOW THE CODE WORKS
+------------------------------------------------------------
+The following explanation is generated from the
+structural analysis of the Python code:
+
+1. The function accepts the input parameter 'self'.
+2. The code calls the 'conn()' function.
+3. The variable 'subscribed' is initialized with True.
+
+
+11. TIME COMPLEXITY
+------------------------------------------------------------
+O(1) - no loops or recursion detected
+
+Explanation:
+The estimated time complexity is O(1), meaning no input-dependent loop or recursion was detected.
+
+
+12. SPACE COMPLEXITY
+------------------------------------------------------------
+O(1) - no input-sized auxiliary structure detected
+
+Explanation:
+The code does not show an obvious input-sized auxiliary data structure, so its estimated auxiliary space usage is constant.
+
+
+============================================================
+                    END OF REPORT
+============================================================
+",1,1,1,1,1
+abau171/highfive,highfive/jobs.py,JobSet.get_job,"def get_job(self):
+        """"""
+        Gets a job from the job set if one is queued. The jobs_available()
+        method should be consulted first to determine if a job can be obtained
+        from a call to this method. If no jobs are available, an IndexError is
+        raised.
+        """"""
+
+        if len(self._return_queue) > 0:
+            return self._return_queue.popleft()
+        elif self._on_deck is not None:
+            job = self._on_deck
+            self._load_job()
+            return job
+        else:
+            raise IndexError(""no jobs available"")","Gets a job from the job set if one is queued. The jobs_available()
+        method should be consulted first to determine if a job can be obtained
+        from a call to this method. If no jobs are available, an IndexError is
+        raised.",['get_job'],['self'],['job'],"['IndexError', '_load_job', 'len', 'popleft']",[],0.0,2.0,2.0,False,O(1) - no loops or recursion detected,O(1) - no input-sized auxiliary structure detected,Basic Processing,False,False,False,False,False,False,False,0.0,0.0,[],False,False,False,False,,"
+============================================================
+             PYTHON CODE INTELLIGENCE REPORT
+============================================================
+
+1. CODE OVERVIEW
+------------------------------------------------------------
+The provided Python code contains 1 function(s).
+
+Function(s):
+get_job
+
+
+2. SOURCE CODE
+------------------------------------------------------------
+def get_job(self):
+        """"""
+        Gets a job from the job set if one is queued. The jobs_available()
+        method should be consulted first to determine if a job can be obtained
+        from a call to this method. If no jobs are available, an IndexError is
+        raised.
+        """"""
+
+        if len(self._return_queue) > 0:
+            return self._return_queue.popleft()
+        elif self._on_deck is not None:
+            job = self._on_deck
+            self._load_job()
+            return job
+        else:
+            raise IndexError(""no jobs available"")
+
+
+3. FUNCTION DESCRIPTION
+------------------------------------------------------------
+The detected function(s) are:
+
+get_job
+
+The detected processing pattern is:
+
+Basic Processing
+
+
+4. INPUT PARAMETERS
+------------------------------------------------------------
+self
+
+
+5. FUNCTION CALLS
+------------------------------------------------------------
+IndexError, _load_job, len, popleft
+
+
+6. IMPORTS
+------------------------------------------------------------
+No imports detected.
+
+
+7. CODE STRUCTURE
+------------------------------------------------------------
+Loops detected: 0
+Conditions detected: 2
+Return statements: 2
+Recursive: No
+
+
+8. ALGORITHM / PROCESSING PATTERN
+------------------------------------------------------------
+Basic Processing
+
+Explanation:
+The code performs basic operations without detected loops, recursion, or specialized algorithmic patterns.
+
+
+9. INPUT → PROCESSING → OUTPUT
+------------------------------------------------------------
+INPUT:
+The program receives self as input.
+
+PROCESSING:
+The program processes the input using the detected 'Basic Processing' pattern.
+
+OUTPUT:
+The function produces an output using a return statement.
+
+
+10. HOW THE CODE WORKS
+------------------------------------------------------------
+The following explanation is generated from the
+structural analysis of the Python code:
+
+1. The function accepts the input parameter 'self'.
+2. The code checks whether 'len() > 0' is true.
+3. The function returns popleft().
+4. If the condition is false, the alternative branch is executed.
+5. The code checks whether 'the calculated value comparison None' is true.
+6. The variable 'job' is initialized with the calculated value.
+7. The code calls the '_load_job()' function.
+8. The function returns job.
+9. If the condition is false, the alternative branch is executed.
+
+
+11. TIME COMPLEXITY
+------------------------------------------------------------
+O(1) - no loops or recursion detected
+
+Explanation:
+The estimated time complexity is O(1), meaning no input-dependent loop or recursion was detected.
+
+
+12. SPACE COMPLEXITY
+------------------------------------------------------------
+O(1) - no input-sized auxiliary structure detected
+
+Explanation:
+The code does not show an obvious input-sized auxiliary data structure, so its estimated auxiliary space usage is constant.
+
+
+============================================================
+                    END OF REPORT
+============================================================
+",0,0,0,0,0
+gears/gears,gears/asset_attributes.py,AssetAttributes.processors,"def processors(self):
+        """"""The list of all processors (preprocessors, compilers,
+        postprocessors) used to build asset.
+        """"""
+        return self.preprocessors + list(reversed(self.compilers)) + self.postprocessors","The list of all processors (preprocessors, compilers,
+        postprocessors) used to build asset.",['processors'],['self'],[],"['list', 'reversed']",[],0.0,0.0,1.0,False,O(1) - no loops or recursion detected,O(1) - no input-sized auxiliary structure detected,Basic Processing,False,False,False,False,False,False,False,0.0,0.0,[],False,False,False,False,,"
+============================================================
+             PYTHON CODE INTELLIGENCE REPORT
+============================================================
+
+1. CODE OVERVIEW
+------------------------------------------------------------
+The provided Python code contains 1 function(s).
+
+Function(s):
+processors
+
+
+2. SOURCE CODE
+------------------------------------------------------------
+def processors(self):
+        """"""The list of all processors (preprocessors, compilers,
+        postprocessors) used to build asset.
+        """"""
+        return self.preprocessors + list(reversed(self.compilers)) + self.postprocessors
+
+
+3. FUNCTION DESCRIPTION
+------------------------------------------------------------
+The detected function(s) are:
+
+processors
+
+The detected processing pattern is:
+
+Basic Processing
+
+
+4. INPUT PARAMETERS
+------------------------------------------------------------
+self
+
+
+5. FUNCTION CALLS
+------------------------------------------------------------
+list, reversed
+
+
+6. IMPORTS
+------------------------------------------------------------
+No imports detected.
+
+
+7. CODE STRUCTURE
+------------------------------------------------------------
+Loops detected: 0
+Conditions detected: 0
+Return statements: 1
+Recursive: No
+
+
+8. ALGORITHM / PROCESSING PATTERN
+------------------------------------------------------------
+Basic Processing
+
+Explanation:
+The code performs basic operations without detected loops, recursion, or specialized algorithmic patterns.
+
+
+9. INPUT → PROCESSING → OUTPUT
+------------------------------------------------------------
+INPUT:
+The program receives self as input.
+
+PROCESSING:
+The program processes the input using the detected 'Basic Processing' pattern.
+
+OUTPUT:
+The function produces an output using a return statement.
+
+
+10. HOW THE CODE WORKS
+------------------------------------------------------------
+The following explanation is generated from the
+structural analysis of the Python code:
+
+1. The function accepts the input parameter 'self'.
+2. The function returns the calculated value + list() + the calculated value.
+
+
+11. TIME COMPLEXITY
+------------------------------------------------------------
+O(1) - no loops or recursion detected
+
+Explanation:
+The estimated time complexity is O(1), meaning no input-dependent loop or recursion was detected.
+
+
+12. SPACE COMPLEXITY
+------------------------------------------------------------
+O(1) - no input-sized auxiliary structure detected
+
+Explanation:
+The code does not show an obvious input-sized auxiliary data structure, so its estimated auxiliary space usage is constant.
+
+
+============================================================
+                    END OF REPORT
+============================================================
+",0,0,0,0,0
+yandex/yandex-tank,yandextank/plugins/Console/screen.py,AbstractBlock.clean_len,"def clean_len(self, line):
+        '''  Calculate wisible length of string  '''
+        if isinstance(line, basestring):
+            return len(self.screen.markup.clean_markup(line))
+        elif isinstance(line, tuple) or isinstance(line, list):
+            markups = self.screen.markup.get_markup_vars()
+            length = 0
+            for i in line:
+                if i not in markups:
+                    length += len(i)
+            return length",Calculate wisible length of string,['clean_len'],"['line', 'self']","['length', 'markups']","['clean_markup', 'get_markup_vars', 'isinstance', 'len']",[],1.0,3.0,2.0,False,O(n) - single loop traversal detected,O(1) - no input-sized auxiliary structure detected,Linear Traversal / Aggregation,True,False,False,False,False,False,True,1.0,1.0,[],False,False,False,False,,"
+============================================================
+             PYTHON CODE INTELLIGENCE REPORT
+============================================================
+
+1. CODE OVERVIEW
+------------------------------------------------------------
+The provided Python code contains 1 function(s).
+
+Function(s):
+clean_len
+
+
+2. SOURCE CODE
+------------------------------------------------------------
+def clean_len(self, line):
+        '''  Calculate wisible length of string  '''
+        if isinstance(line, basestring):
+            return len(self.screen.markup.clean_markup(line))
+        elif isinstance(line, tuple) or isinstance(line, list):
+            markups = self.screen.markup.get_markup_vars()
+            length = 0
+            for i in line:
+                if i not in markups:
+                    length += len(i)
+            return length
+
+
+3. FUNCTION DESCRIPTION
+------------------------------------------------------------
+The detected function(s) are:
+
+clean_len
+
+The detected processing pattern is:
+
+Linear Traversal / Aggregation
+
+
+4. INPUT PARAMETERS
+------------------------------------------------------------
+line, self
+
+
+5. FUNCTION CALLS
+------------------------------------------------------------
+clean_markup, get_markup_vars, isinstance, len
+
+
+6. IMPORTS
+------------------------------------------------------------
+No imports detected.
+
+
+7. CODE STRUCTURE
+------------------------------------------------------------
+Loops detected: 1
+Conditions detected: 3
+Return statements: 2
+Recursive: No
+
+
+8. ALGORITHM / PROCESSING PATTERN
+------------------------------------------------------------
+Linear Traversal / Aggregation
+
+Explanation:
+The code processes values sequentially and performs an accumulation or aggregation operation.
+
+
+9. INPUT → PROCESSING → OUTPUT
+------------------------------------------------------------
+INPUT:
+The program receives line, self as input.
+
+PROCESSING:
+The program processes the input using the detected 'Linear Traversal / Aggregation' pattern.
+
+OUTPUT:
+The function produces an output using a return statement.
+
+
+10. HOW THE CODE WORKS
+------------------------------------------------------------
+The following explanation is generated from the
+structural analysis of the Python code:
+
+1. The function accepts the input parameters 'self', 'line'.
+2. The code checks whether 'isinstance()' is true.
+3. The function returns len().
+4. If the condition is false, the alternative branch is executed.
+5. The code checks whether 'the calculated value' is true.
+6. The variable 'markups' is initialized with get_markup_vars().
+7. The variable 'length' is initialized with 0.
+8. The code traverses line one element at a time using 'i'.
+9. The code checks whether 'i comparison markups' is true.
+10. The variable 'length' is increased using len().
+11. The function returns length.
+
+
+11. TIME COMPLEXITY
+------------------------------------------------------------
+O(n) - single loop traversal detected
+
+Explanation:
+The estimated time complexity is O(n). The code contains a single detected traversal, so processing can grow approximately linearly with the input size.
+
+
+12. SPACE COMPLEXITY
+------------------------------------------------------------
+O(1) - no input-sized auxiliary structure detected
+
+Explanation:
+The code does not show an obvious input-sized auxiliary data structure, so its estimated auxiliary space usage is constant.
+
+
+============================================================
+                    END OF REPORT
+============================================================
+",0,0,0,0,0
+cloud9ers/gurumate,environment/lib/python2.7/site-packages/IPython/external/pexpect/_pexpect.py,which,"def which (filename):
+
+    """"""This takes a given filename; tries to find it in the environment path;
+    then checks if it is executable. This returns the full path to the filename
+    if found and executable. Otherwise this returns None.""""""
+
+    # Special case where filename already contains a path.
+    if os.path.dirname(filename) != '':
+        if os.access (filename, os.X_OK):
+            return filename
+
+    if not os.environ.has_key('PATH') or os.environ['PATH'] == '':
+        p = os.defpath
+    else:
+        p = os.environ['PATH']
+
+    pathlist = p.split(os.pathsep)
+
+    for path in pathlist:
+        f = os.path.join(path, filename)
+        if os.access(f, os.X_OK):
+            return f
+    return None","This takes a given filename; tries to find it in the environment path;
+    then checks if it is executable. This returns the full path to the filename
+    if found and executable. Otherwise this returns None.",['which'],['filename'],"['f', 'p', 'pathlist']","['access', 'dirname', 'has_key', 'join', 'split']",[],1.0,4.0,3.0,False,O(n) - single loop traversal detected,O(1) - no input-sized auxiliary structure detected,Loop-based Processing,True,False,False,False,False,False,False,1.0,1.0,[],False,False,False,False,,"
+============================================================
+             PYTHON CODE INTELLIGENCE REPORT
+============================================================
+
+1. CODE OVERVIEW
+------------------------------------------------------------
+The provided Python code contains 1 function(s).
+
+Function(s):
+which
+
+
+2. SOURCE CODE
+------------------------------------------------------------
+def which (filename):
+
+    """"""This takes a given filename; tries to find it in the environment path;
+    then checks if it is executable. This returns the full path to the filename
+    if found and executable. Otherwise this returns None.""""""
+
+    # Special case where filename already contains a path.
+    if os.path.dirname(filename) != '':
+        if os.access (filename, os.X_OK):
+            return filename
+
+    if not os.environ.has_key('PATH') or os.environ['PATH'] == '':
+        p = os.defpath
+    else:
+        p = os.environ['PATH']
+
+    pathlist = p.split(os.pathsep)
+
+    for path in pathlist:
+        f = os.path.join(path, filename)
+        if os.access(f, os.X_OK):
+            return f
+    return None
+
+
+3. FUNCTION DESCRIPTION
+------------------------------------------------------------
+The detected function(s) are:
+
+which
+
+The detected processing pattern is:
+
+Loop-based Processing
+
+
+4. INPUT PARAMETERS
+------------------------------------------------------------
+filename
+
+
+5. FUNCTION CALLS
+------------------------------------------------------------
+access, dirname, has_key, join, split
+
+
+6. IMPORTS
+------------------------------------------------------------
+No imports detected.
+
+
+7. CODE STRUCTURE
+------------------------------------------------------------
+Loops detected: 1
+Conditions detected: 4
+Return statements: 3
+Recursive: No
+
+
+8. ALGORITHM / PROCESSING PATTERN
+------------------------------------------------------------
+Loop-based Processing
+
+Explanation:
+The code processes data iteratively using a loop.
+
+
+9. INPUT → PROCESSING → OUTPUT
+------------------------------------------------------------
+INPUT:
+The program receives filename as input.
+
+PROCESSING:
+The program processes the input using the detected 'Loop-based Processing' pattern.
+
+OUTPUT:
+The function produces an output using a return statement.
+
+
+10. HOW THE CODE WORKS
+------------------------------------------------------------
+The following explanation is generated from the
+structural analysis of the Python code:
+
+1. The function accepts the input parameter 'filename'.
+2. The code checks whether 'dirname() != ''' is true.
+3. The code checks whether 'access()' is true.
+4. The function returns filename.
+5. The code checks whether 'the calculated value' is true.
+6. The variable 'p' is initialized with the calculated value.
+7. If the condition is false, the alternative branch is executed.
+8. The variable 'p' is initialized with the calculated value[...].
+9. The variable 'pathlist' is initialized with split().
+10. The code traverses pathlist one element at a time using 'path'.
+11. The variable 'f' is initialized with join().
+12. The code checks whether 'access()' is true.
+13. The function returns f.
+14. The function returns None.
+
+
+11. TIME COMPLEXITY
+------------------------------------------------------------
+O(n) - single loop traversal detected
+
+Explanation:
+The estimated time complexity is O(n). The code contains a single detected traversal, so processing can grow approximately linearly with the input size.
+
+
+12. SPACE COMPLEXITY
+------------------------------------------------------------
+O(1) - no input-sized auxiliary structure detected
+
+Explanation:
+The code does not show an obvious input-sized auxiliary data structure, so its estimated auxiliary space usage is constant.
+
+
+============================================================
+                    END OF REPORT
+============================================================
+",0,0,0,0,0
+CiscoDevNet/webexteamssdk,webexteamssdk/utils.py,dict_from_items_with_values,"def dict_from_items_with_values(*dictionaries, **items):
+    """"""Creates a dict with the inputted items; pruning any that are `None`.
+
+    Args:
+        *dictionaries(dict): Dictionaries of items to be pruned and included.
+        **items: Items to be pruned and included.
+
+    Returns:
+        dict: A dictionary containing all of the items with a 'non-None' value.
+
+    """"""
+    dict_list = list(dictionaries)
+    dict_list.append(items)
+    result = {}
+    for d in dict_list:
+        for key, value in d.items():
+            if value is not None:
+                result[key] = value
+    return result","Creates a dict with the inputted items; pruning any that are `None`.
+
+    Args:
+        *dictionaries(dict): Dictionaries of items to be pruned and included.
+        **items: Items to be pruned and included.
+
+    Returns:
+        dict: A dictionary containing all of the items with a 'non-None' value.",['dict_from_items_with_values'],[],"['dict_list', 'result']","['append', 'items', 'list']",[],2.0,1.0,1.0,False,O(n^2) - two nested loop levels detected,O(1) - no input-sized auxiliary structure detected,Nested Loop Processing,True,True,False,False,False,False,False,2.0,2.0,[],False,False,False,False,,"
+============================================================
+             PYTHON CODE INTELLIGENCE REPORT
+============================================================
+
+1. CODE OVERVIEW
+------------------------------------------------------------
+The provided Python code contains 1 function(s).
+
+Function(s):
+dict_from_items_with_values
+
+
+2. SOURCE CODE
+------------------------------------------------------------
+def dict_from_items_with_values(*dictionaries, **items):
+    """"""Creates a dict with the inputted items; pruning any that are `None`.
+
+    Args:
+        *dictionaries(dict): Dictionaries of items to be pruned and included.
+        **items: Items to be pruned and included.
+
+    Returns:
+        dict: A dictionary containing all of the items with a 'non-None' value.
+
+    """"""
+    dict_list = list(dictionaries)
+    dict_list.append(items)
+    result = {}
+    for d in dict_list:
+        for key, value in d.items():
+            if value is not None:
+                result[key] = value
+    return result
+
+
+3. FUNCTION DESCRIPTION
+------------------------------------------------------------
+The detected function(s) are:
+
+dict_from_items_with_values
+
+The detected processing pattern is:
+
+Nested Loop Processing
+
+
+4. INPUT PARAMETERS
+------------------------------------------------------------
+No parameters detected.
+
+
+5. FUNCTION CALLS
+------------------------------------------------------------
+append, items, list
+
+
+6. IMPORTS
+------------------------------------------------------------
+No imports detected.
+
+
+7. CODE STRUCTURE
+------------------------------------------------------------
+Loops detected: 2
+Conditions detected: 1
+Return statements: 1
+Recursive: No
+
+
+8. ALGORITHM / PROCESSING PATTERN
+------------------------------------------------------------
+Nested Loop Processing
+
+Explanation:
+The code contains nested loops, meaning one iteration process occurs inside another iteration.
+
+
+9. INPUT → PROCESSING → OUTPUT
+------------------------------------------------------------
+INPUT:
+No explicit function input parameters were detected.
+
+PROCESSING:
+The program processes the input using the detected 'Nested Loop Processing' pattern.
+
+OUTPUT:
+The function produces an output using a return statement.
+
+
+10. HOW THE CODE WORKS
+------------------------------------------------------------
+The following explanation is generated from the
+structural analysis of the Python code:
+
+1. The function does not require input parameters.
+2. The variable 'dict_list' is initialized with list().
+3. The code calls the 'append()' function.
+4. The variable 'result' is initialized with the calculated value.
+5. The code traverses dict_list one element at a time using 'd'.
+6. The code traverses items() one element at a time using 'variable'.
+7. The code checks whether 'value comparison None' is true.
+8. The variable 'result' is initialized with value.
+9. The function returns result.
+
+
+11. TIME COMPLEXITY
+------------------------------------------------------------
+O(n^2) - two nested loop levels detected
+
+Explanation:
+The estimated complexity increases according to the detected nesting depth of the loops. This is a heuristic estimate.
+
+
+12. SPACE COMPLEXITY
+------------------------------------------------------------
+O(1) - no input-sized auxiliary structure detected
+
+Explanation:
+The code does not show an obvious input-sized auxiliary data structure, so its estimated auxiliary space usage is constant.
+
+
+============================================================
+                    END OF REPORT
+============================================================
+",0,0,0,0,0
+HaaLeo/pylint-file-header,pylintfileheader/file_header_checker.py,FileHeaderChecker.process_module,"def process_module(self, node):
+        """"""Process the astroid node stream.""""""
+        if self.config.file_header:
+            if sys.version_info[0] < 3:
+                pattern = re.compile(
+                    '\A' + self.config.file_header, re.LOCALE | re.MULTILINE)
+            else:
+                # The use of re.LOCALE is discouraged in python 3
+                pattern = re.compile(
+                    '\A' + self.config.file_header, re.MULTILINE)
+
+            content = None
+            with node.stream() as stream:
+                # Explicit decoding required by python 3
+                content = stream.read().decode('utf-8')
+
+            matches = pattern.findall(content)
+
+            if len(matches) != 1:
+                self.add_message('invalid-file-header', 1,
+                                 args=self.config.file_header)",Process the astroid node stream.,['process_module'],"['node', 'self']","['content', 'matches', 'pattern']","['add_message', 'compile', 'decode', 'findall', 'len', 'read', 'stream']",[],0.0,3.0,0.0,False,O(1) - no loops or recursion detected,O(1) - no input-sized auxiliary structure detected,Basic Processing,False,False,False,False,False,False,False,0.0,0.0,[],False,False,False,False,,"
+============================================================
+             PYTHON CODE INTELLIGENCE REPORT
+============================================================
+
+1. CODE OVERVIEW
+------------------------------------------------------------
+The provided Python code contains 1 function(s).
+
+Function(s):
+process_module
+
+
+2. SOURCE CODE
+------------------------------------------------------------
+def process_module(self, node):
+        """"""Process the astroid node stream.""""""
+        if self.config.file_header:
+            if sys.version_info[0] < 3:
+                pattern = re.compile(
+                    '\A' + self.config.file_header, re.LOCALE | re.MULTILINE)
+            else:
+                # The use of re.LOCALE is discouraged in python 3
+                pattern = re.compile(
+                    '\A' + self.config.file_header, re.MULTILINE)
+
+            content = None
+            with node.stream() as stream:
+                # Explicit decoding required by python 3
+                content = stream.read().decode('utf-8')
+
+            matches = pattern.findall(content)
+
+            if len(matches) != 1:
+                self.add_message('invalid-file-header', 1,
+                                 args=self.config.file_header)
+
+
+3. FUNCTION DESCRIPTION
+------------------------------------------------------------
+The detected function(s) are:
+
+process_module
+
+The detected processing pattern is:
+
+Basic Processing
+
+
+4. INPUT PARAMETERS
+------------------------------------------------------------
+node, self
+
+
+5. FUNCTION CALLS
+------------------------------------------------------------
+add_message, compile, decode, findall, len, read, stream
+
+
+6. IMPORTS
+------------------------------------------------------------
+No imports detected.
+
+
+7. CODE STRUCTURE
+------------------------------------------------------------
+Loops detected: 0
+Conditions detected: 3
+Return statements: 0
+Recursive: No
+
+
+8. ALGORITHM / PROCESSING PATTERN
+------------------------------------------------------------
+Basic Processing
+
+Explanation:
+The code performs basic operations without detected loops, recursion, or specialized algorithmic patterns.
+
+
+9. INPUT → PROCESSING → OUTPUT
+------------------------------------------------------------
+INPUT:
+The program receives node, self as input.
+
+PROCESSING:
+The program processes the input using the detected 'Basic Processing' pattern.
+
+OUTPUT:
+The code performs processing and uses function calls to produce or display results.
+
+
+10. HOW THE CODE WORKS
+------------------------------------------------------------
+The following explanation is generated from the
+structural analysis of the Python code:
+
+1. The function accepts the input parameters 'self', 'node'.
+2. The code checks whether 'the calculated value' is true.
+3. The code checks whether 'the calculated value[...] < 3' is true.
+4. The variable 'pattern' is initialized with compile().
+5. If the condition is false, the alternative branch is executed.
+6. The variable 'pattern' is initialized with compile().
+7. The variable 'content' is initialized with None.
+8. The variable 'matches' is initialized with findall().
+9. The code checks whether 'len() != 1' is true.
+10. The code calls the 'add_message()' function.
+
+
+11. TIME COMPLEXITY
+------------------------------------------------------------
+O(1) - no loops or recursion detected
+
+Explanation:
+The estimated time complexity is O(1), meaning no input-dependent loop or recursion was detected.
+
+
+12. SPACE COMPLEXITY
+------------------------------------------------------------
+O(1) - no input-sized auxiliary structure detected
+
+Explanation:
+The code does not show an obvious input-sized auxiliary data structure, so its estimated auxiliary space usage is constant.
+
+
+============================================================
+                    END OF REPORT
+============================================================
+",0,0,0,0,0
+3DLIRIOUS/MeshLabXML,examples/quatrefoil_voronoi.py,quatrefoil,"def quatrefoil():
+    """""" Rainbow colored voronoi quatrefoil (3,4) torus knot """"""
+    start_time = time.time()
+
+    os.chdir(THIS_SCRIPTPATH)
+    #ml_version = '1.3.4BETA'
+    ml_version = '2016.12'
+
+    # Add meshlabserver directory to OS PATH; omit this if it is already in
+    # your PATH
+    meshlabserver_path = 'C:\\Program Files\\VCG\\MeshLab'
+    """"""
+    if ml_version is '1.3.4BETA':
+        meshlabserver_path = 'C:\\Program Files\\VCG\\MeshLab'
+    elif ml_version is '2016.12':
+        meshlabserver_path = 'C:\\Program Files\\VCG\\MeshLab_2016_12'
+    """"""
+    os.environ['PATH'] = meshlabserver_path + os.pathsep + os.environ['PATH']
+
+    # Cross section parameters
+    length = math.radians(360)
+    tube_size = [10, 10, length]
+    segments = [64, 64, 720*2]
+    inner_radius = 2.0
+
+    # Sinusoidal deformation parametera
+    amplitude = 4.2
+    freq = 4
+    phase = 270
+    center = 'r'
+    start_pt = 0
+    increment = 'z-{}'.format(start_pt)
+
+    # Cyclic rainbow color parameters
+    c_start_pt = 0
+    c_freq = 5
+    c_phase_shift = 0 #90 #300
+    c_phase = (0 + c_phase_shift, 120 + c_phase_shift, 240 + c_phase_shift, 0)
+
+    # Voronoi surface parameters
+    holes = [2, 2, 44] # Number of holes in each axis; x are sides, y is outside
+    web_thickness = 0.5
+    solid_radius = 5.0 # If the mesh is smaller than this radius the holes will be closed
+    faces_surface = 50000
+
+    # Voronoi solid parameters
+    voxel = 0.5
+    thickness = 2.5
+    faces_solid = 200000
+
+    # Scaling parameters
+    size = 75 # desired max size of the curve
+    curve_max_size = 2*(1 + 1.5) # the 1.5 s/b inner_radius, but am keepng current scaling
+    scale = (size-2*(thickness + amplitude) - tube_size[1])/curve_max_size
+
+    # File names
+    file_color = 'quatrefoil_color.ply'
+    file_voronoi_surf = 'quatrefoil_voronoi_surf.ply'
+    file_voronoi_solid = 'quatrefoil_voronoi_solid.ply'
+    file_voronoi_color = 'quatrefoil_voronoi_final.ply'
+
+    # Create FilterScript objects for each step in the process
+    quatrefoil_color = mlx.FilterScript(
+        file_in=None, file_out=file_color, ml_version=ml_version)
+    quatrefoil_voronoi_surf = mlx.FilterScript(
+        file_in=file_color, file_out=file_voronoi_surf, ml_version=ml_version)
+    quatrefoil_voronoi_solid = mlx.FilterScript(
+        file_in=file_voronoi_surf, file_out=file_voronoi_solid,
+        ml_version=ml_version)
+    quatrefoil_voronoi_color = mlx.FilterScript(
+        file_in=[file_color, file_voronoi_solid], file_out=file_voronoi_color,
+        ml_version=ml_version)
+
+
+    print('\n Create colored quatrefoil curve ...')
+    mlx.create.cube_open_hires(
+        quatrefoil_color, size=tube_size, x_segments=segments[0],
+        y_segments=segments[1], z_segments=segments[2], center=True)
+    mlx.transform.translate(quatrefoil_color, [0, 0, length/2])
+
+    # Sinusoidal deformation
+    r_func = '({a})*sin(({f})*({i}) + ({p})) + ({c})'.format(
+        f=freq, i=increment, p=math.radians(phase), a=amplitude, c=center)
+    mlx.transform.function_cyl_co(
+        quatrefoil_color, r_func=r_func, theta_func='theta', z_func='z')
+
+    # Save max radius in quality field so that we can save it with the file
+    #  for use in the next step
+    max_radius = math.sqrt((tube_size[0]/2)**2+(tube_size[1]/2)**2) # at corners
+    q_func = '({a})*sin(({f})*({i}) + ({p})) + ({c})'.format(
+        f=freq, i=increment, p=math.radians(phase), a=amplitude, c=max_radius)
+    mlx.mp_func.vq_function(quatrefoil_color, function=q_func)
+
+    # Apply rainbow vertex colors
+    mlx.vert_color.cyclic_rainbow(
+        quatrefoil_color, direction='z', start_pt=c_start_pt, amplitude=255 / 2,
+        center=255 / 2, freq=c_freq, phase=c_phase)
+
+    # Deform mesh to quatrefoil curve. Merge vertices after, which
+    # will weld the ends together so it becomes watertight
+    quatrefoil_func = mlx.transform.deform2curve(
+        quatrefoil_color,
+        curve=mlx.mp_func.torus_knot('t', p=3, q=4, scale=scale,
+                                     radius=inner_radius))
+    mlx.clean.merge_vert(quatrefoil_color, threshold=0.0001)
+
+    # Run script
+    mlx.layers.delete_lower(quatrefoil_color)
+    quatrefoil_color.run_script(output_mask='-m vc vq')
+
+    print('\n Create Voronoi surface ...')
+    # Move quality value into radius attribute
+    mlx.mp_func.vert_attr(quatrefoil_voronoi_surf, name='radius', function='q')
+
+    # Create seed vertices
+    # For grid style holes, we will create a mesh similar to the original
+    # but with fewer vertices.
+    mlx.create.cube_open_hires(
+        quatrefoil_voronoi_surf, size=tube_size, x_segments=holes[0]+1,
+        y_segments=holes[1]+1, z_segments=holes[2]+1, center=True)
+    mlx.select.all(quatrefoil_voronoi_surf, vert=False)
+    mlx.delete.selected(quatrefoil_voronoi_surf, vert=False)
+    mlx.select.cylindrical_vert(quatrefoil_voronoi_surf,
+                                radius=max_radius-0.0001, inside=False)
+    mlx.transform.translate(quatrefoil_voronoi_surf, [0, 0, 20])
+    mlx.delete.selected(quatrefoil_voronoi_surf, face=False)
+
+    mlx.transform.function_cyl_co(quatrefoil_voronoi_surf, r_func=r_func,
+                                  theta_func='theta', z_func='z')
+    mlx.transform.vert_function(
+        quatrefoil_voronoi_surf, x_func=quatrefoil_func[0],
+        y_func=quatrefoil_func[1], z_func=quatrefoil_func[2])
+
+    mlx.layers.change(quatrefoil_voronoi_surf, 0)
+    mlx.vert_color.voronoi(quatrefoil_voronoi_surf)
+
+    if quatrefoil_voronoi_surf.ml_version == '1.3.4BETA':
+        sel_func = '(q <= {}) or ((radius)<={})'.format(web_thickness, solid_radius)
+    else:
+        sel_func = '(q <= {}) || ((radius)<={})'.format(web_thickness, solid_radius)
+    mlx.select.vert_function(quatrefoil_voronoi_surf, function=sel_func)
+    #mlx.select.face_function(quatrefoil_voronoi_surf, function='(vsel0 && vsel1 && vsel2)')
+    mlx.select.invert(quatrefoil_voronoi_surf, face=False)
+    mlx.delete.selected(quatrefoil_voronoi_surf, face=False)
+
+    mlx.smooth.laplacian(quatrefoil_voronoi_surf, iterations=3)
+    mlx.remesh.simplify(quatrefoil_voronoi_surf, texture=False, faces=faces_surface)
+
+    mlx.layers.delete_lower(quatrefoil_voronoi_surf)
+    #quatrefoil_voronoi_surf.save_to_file('temp_script.mlx')
+    quatrefoil_voronoi_surf.run_script(script_file=None, output_mask='-m vc vq')
+
+    print('\n Solidify Voronoi surface ...')
+    mlx.remesh.uniform_resampling(quatrefoil_voronoi_solid, voxel=voxel,
+                                  offset=thickness/2, thicken=True)
+    mlx.layers.delete_lower(quatrefoil_voronoi_solid)
+    quatrefoil_voronoi_solid.run_script()
+
+    print('\n Clean up & transfer color to final model ...')
+    # Clean up from uniform mesh resamplng
+    mlx.delete.small_parts(quatrefoil_voronoi_color)
+    mlx.delete.unreferenced_vert(quatrefoil_voronoi_color)
+    mlx.delete.faces_from_nonmanifold_edges(quatrefoil_voronoi_color)
+    mlx.clean.split_vert_on_nonmanifold_face(quatrefoil_voronoi_color)
+    mlx.clean.close_holes(quatrefoil_voronoi_color)
+
+    # Simplify (to improve triangulation quality), refine, & smooth
+    mlx.remesh.simplify(quatrefoil_voronoi_color, texture=False, faces=faces_solid)
+    mlx.subdivide.ls3loop(quatrefoil_voronoi_color, iterations=1)
+    mlx.smooth.laplacian(quatrefoil_voronoi_color, iterations=3)
+
+    # Transfer colors from original curve
+    mlx.transfer.vert_attr_2_meshes(
+        quatrefoil_voronoi_color, source_mesh=0, target_mesh=1, color=True,
+        max_distance=7)
+    mlx.layers.delete_lower(quatrefoil_voronoi_color)
+    quatrefoil_voronoi_color.run_script(script_file=None)
+    print('    done! Took %.1f sec' % (time.time() - start_time))
+
+    return None","Rainbow colored voronoi quatrefoil (3,4) torus knot",['quatrefoil'],[],"['amplitude', 'c_freq', 'c_phase', 'c_phase_shift', 'c_start_pt', 'center', 'curve_max_size', 'faces_solid', 'faces_surface', 'file_color', 'file_voronoi_color', 'file_voronoi_solid', 'file_voronoi_surf', 'freq', 'holes', 'increment', 'inner_radius', 'length', 'max_radius', 'meshlabserver_path', 'ml_version', 'phase', 'q_func', 'quatrefoil_color', 'quatrefoil_func', 'quatrefoil_voronoi_color', 'quatrefoil_voronoi_solid', 'quatrefoil_voronoi_surf', 'r_func', 'scale', 'segments', 'sel_func', 'size', 'solid_radius', 'start_pt', 'start_time', 'thickness', 'tube_size', 'voxel', 'web_thickness']","['FilterScript', 'all', 'change', 'chdir', 'close_holes', 'cube_open_hires', 'cyclic_rainbow', 'cylindrical_vert', 'deform2curve', 'delete_lower', 'faces_from_nonmanifold_edges', 'format', 'function_cyl_co', 'invert', 'laplacian', 'ls3loop', 'merge_vert', 'print', 'radians', 'run_script', 'selected', 'simplify', 'small_parts', 'split_vert_on_nonmanifold_face', 'sqrt', 'time', 'torus_knot', 'translate', 'uniform_resampling', 'unreferenced_vert', 'vert_attr', 'vert_attr_2_meshes', 'vert_function', 'voronoi', 'vq_function']",[],0.0,1.0,1.0,False,O(1) - no loops or recursion detected,O(1) - no input-sized auxiliary structure detected,Linear Traversal / Aggregation,False,False,False,False,False,False,True,0.0,0.0,[],False,False,False,False,,"
+============================================================
+             PYTHON CODE INTELLIGENCE REPORT
+============================================================
+
+1. CODE OVERVIEW
+------------------------------------------------------------
+The provided Python code contains 1 function(s).
+
+Function(s):
+quatrefoil
+
+
+2. SOURCE CODE
+------------------------------------------------------------
+def quatrefoil():
+    """""" Rainbow colored voronoi quatrefoil (3,4) torus knot """"""
+    start_time = time.time()
+
+    os.chdir(THIS_SCRIPTPATH)
+    #ml_version = '1.3.4BETA'
+    ml_version = '2016.12'
+
+    # Add meshlabserver directory to OS PATH; omit this if it is already in
+    # your PATH
+    meshlabserver_path = 'C:\\Program Files\\VCG\\MeshLab'
+    """"""
+    if ml_version is '1.3.4BETA':
+        meshlabserver_path = 'C:\\Program Files\\VCG\\MeshLab'
+    elif ml_version is '2016.12':
+        meshlabserver_path = 'C:\\Program Files\\VCG\\MeshLab_2016_12'
+    """"""
+    os.environ['PATH'] = meshlabserver_path + os.pathsep + os.environ['PATH']
+
+    # Cross section parameters
+    length = math.radians(360)
+    tube_size = [10, 10, length]
+    segments = [64, 64, 720*2]
+    inner_radius = 2.0
+
+    # Sinusoidal deformation parametera
+    amplitude = 4.2
+    freq = 4
+    phase = 270
+    center = 'r'
+    start_pt = 0
+    increment = 'z-{}'.format(start_pt)
+
+    # Cyclic rainbow color parameters
+    c_start_pt = 0
+    c_freq = 5
+    c_phase_shift = 0 #90 #300
+    c_phase = (0 + c_phase_shift, 120 + c_phase_shift, 240 + c_phase_shift, 0)
+
+    # Voronoi surface parameters
+    holes = [2, 2, 44] # Number of holes in each axis; x are sides, y is outside
+    web_thickness = 0.5
+    solid_radius = 5.0 # If the mesh is smaller than this radius the holes will be closed
+    faces_surface = 50000
+
+    # Voronoi solid parameters
+    voxel = 0.5
+    thickness = 2.5
+    faces_solid = 200000
+
+    # Scaling parameters
+    size = 75 # desired max size of the curve
+    curve_max_size = 2*(1 + 1.5) # the 1.5 s/b inner_radius, but am keepng current scaling
+    scale = (size-2*(thickness + amplitude) - tube_size[1])/curve_max_size
+
+    # File names
+    file_color = 'quatrefoil_color.ply'
+    file_voronoi_surf = 'quatrefoil_voronoi_surf.ply'
+    file_voronoi_solid = 'quatrefoil_voronoi_solid.ply'
+    file_voronoi_color = 'quatrefoil_voronoi_final.ply'
+
+    # Create FilterScript objects for each step in the process
+    quatrefoil_color = mlx.FilterScript(
+        file_in=None, file_out=file_color, ml_version=ml_version)
+    quatrefoil_voronoi_surf = mlx.FilterScript(
+        file_in=file_color, file_out=file_voronoi_surf, ml_version=ml_version)
+    quatrefoil_voronoi_solid = mlx.FilterScript(
+        file_in=file_voronoi_surf, file_out=file_voronoi_solid,
+        ml_version=ml_version)
+    quatrefoil_voronoi_color = mlx.FilterScript(
+        file_in=[file_color, file_voronoi_solid], file_out=file_voronoi_color,
+        ml_version=ml_version)
+
+
+    print('\n Create colored quatrefoil curve ...')
+    mlx.create.cube_open_hires(
+        quatrefoil_color, size=tube_size, x_segments=segments[0],
+        y_segments=segments[1], z_segments=segments[2], center=True)
+    mlx.transform.translate(quatrefoil_color, [0, 0, length/2])
+
+    # Sinusoidal deformation
+    r_func = '({a})*sin(({f})*({i}) + ({p})) + ({c})'.format(
+        f=freq, i=increment, p=math.radians(phase), a=amplitude, c=center)
+    mlx.transform.function_cyl_co(
+        quatrefoil_color, r_func=r_func, theta_func='theta', z_func='z')
+
+    # Save max radius in quality field so that we can save it with the file
+    #  for use in the next step
+    max_radius = math.sqrt((tube_size[0]/2)**2+(tube_size[1]/2)**2) # at corners
+    q_func = '({a})*sin(({f})*({i}) + ({p})) + ({c})'.format(
+        f=freq, i=increment, p=math.radians(phase), a=amplitude, c=max_radius)
+    mlx.mp_func.vq_function(quatrefoil_color, function=q_func)
+
+    # Apply rainbow vertex colors
+    mlx.vert_color.cyclic_rainbow(
+        quatrefoil_color, direction='z', start_pt=c_start_pt, amplitude=255 / 2,
+        center=255 / 2, freq=c_freq, phase=c_phase)
+
+    # Deform mesh to quatrefoil curve. Merge vertices after, which
+    # will weld the ends together so it becomes watertight
+    quatrefoil_func = mlx.transform.deform2curve(
+        quatrefoil_color,
+        curve=mlx.mp_func.torus_knot('t', p=3, q=4, scale=scale,
+                                     radius=inner_radius))
+    mlx.clean.merge_vert(quatrefoil_color, threshold=0.0001)
+
+    # Run script
+    mlx.layers.delete_lower(quatrefoil_color)
+    quatrefoil_color.run_script(output_mask='-m vc vq')
+
+    print('\n Create Voronoi surface ...')
+    # Move quality value into radius attribute
+    mlx.mp_func.vert_attr(quatrefoil_voronoi_surf, name='radius', function='q')
+
+    # Create seed vertices
+    # For grid style holes, we will create a mesh similar to the original
+    # but with fewer vertices.
+    mlx.create.cube_open_hires(
+        quatrefoil_voronoi_surf, size=tube_size, x_segments=holes[0]+1,
+        y_segments=holes[1]+1, z_segments=holes[2]+1, center=True)
+    mlx.select.all(quatrefoil_voronoi_surf, vert=False)
+    mlx.delete.selected(quatrefoil_voronoi_surf, vert=False)
+    mlx.select.cylindrical_vert(quatrefoil_voronoi_surf,
+                                radius=max_radius-0.0001, inside=False)
+    mlx.transform.translate(quatrefoil_voronoi_surf, [0, 0, 20])
+    mlx.delete.selected(quatrefoil_voronoi_surf, face=False)
+
+    mlx.transform.function_cyl_co(quatrefoil_voronoi_surf, r_func=r_func,
+                                  theta_func='theta', z_func='z')
+    mlx.transform.vert_function(
+        quatrefoil_voronoi_surf, x_func=quatrefoil_func[0],
+        y_func=quatrefoil_func[1], z_func=quatrefoil_func[2])
+
+    mlx.layers.change(quatrefoil_voronoi_surf, 0)
+    mlx.vert_color.voronoi(quatrefoil_voronoi_surf)
+
+    if quatrefoil_voronoi_surf.ml_version == '1.3.4BETA':
+        sel_func = '(q <= {}) or ((radius)<={})'.format(web_thickness, solid_radius)
+    else:
+        sel_func = '(q <= {}) || ((radius)<={})'.format(web_thickness, solid_radius)
+    mlx.select.vert_function(quatrefoil_voronoi_surf, function=sel_func)
+    #mlx.select.face_function(quatrefoil_voronoi_surf, function='(vsel0 && vsel1 && vsel2)')
+    mlx.select.invert(quatrefoil_voronoi_surf, face=False)
+    mlx.delete.selected(quatrefoil_voronoi_surf, face=False)
+
+    mlx.smooth.laplacian(quatrefoil_voronoi_surf, iterations=3)
+    mlx.remesh.simplify(quatrefoil_voronoi_surf, texture=False, faces=faces_surface)
+
+    mlx.layers.delete_lower(quatrefoil_voronoi_surf)
+    #quatrefoil_voronoi_surf.save_to_file('temp_script.mlx')
+    quatrefoil_voronoi_surf.run_script(script_file=None, output_mask='-m vc vq')
+
+    print('\n Solidify Voronoi surface ...')
+    mlx.remesh.uniform_resampling(quatrefoil_voronoi_solid, voxel=voxel,
+                                  offset=thickness/2, thicken=True)
+    mlx.layers.delete_lower(quatrefoil_voronoi_solid)
+    quatrefoil_voronoi_solid.run_script()
+
+    print('\n Clean up & transfer color to final model ...')
+    # Clean up from uniform mesh resamplng
+    mlx.delete.small_parts(quatrefoil_voronoi_color)
+    mlx.delete.unreferenced_vert(quatrefoil_voronoi_color)
+    mlx.delete.faces_from_nonmanifold_edges(quatrefoil_voronoi_color)
+    mlx.clean.split_vert_on_nonmanifold_face(quatrefoil_voronoi_color)
+    mlx.clean.close_holes(quatrefoil_voronoi_color)
+
+    # Simplify (to improve triangulation quality), refine, & smooth
+    mlx.remesh.simplify(quatrefoil_voronoi_color, texture=False, faces=faces_solid)
+    mlx.subdivide.ls3loop(quatrefoil_voronoi_color, iterations=1)
+    mlx.smooth.laplacian(quatrefoil_voronoi_color, iterations=3)
+
+    # Transfer colors from original curve
+    mlx.transfer.vert_attr_2_meshes(
+        quatrefoil_voronoi_color, source_mesh=0, target_mesh=1, color=True,
+        max_distance=7)
+    mlx.layers.delete_lower(quatrefoil_voronoi_color)
+    quatrefoil_voronoi_color.run_script(script_file=None)
+    print('    done! Took %.1f sec' % (time.time() - start_time))
+
+    return None
+
+
+3. FUNCTION DESCRIPTION
+------------------------------------------------------------
+The detected function(s) are:
+
+quatrefoil
+
+The detected processing pattern is:
+
+Linear Traversal / Aggregation
+
+
+4. INPUT PARAMETERS
+------------------------------------------------------------
+No parameters detected.
+
+
+5. FUNCTION CALLS
+------------------------------------------------------------
+FilterScript, all, change, chdir, close_holes, cube_open_hires, cyclic_rainbow, cylindrical_vert, deform2curve, delete_lower, faces_from_nonmanifold_edges, format, function_cyl_co, invert, laplacian, ls3loop, merge_vert, print, radians, run_script, selected, simplify, small_parts, split_vert_on_nonmanifold_face, sqrt, time, torus_knot, translate, uniform_resampling, unreferenced_vert, vert_attr, vert_attr_2_meshes, vert_function, voronoi, vq_function
+
+
+6. IMPORTS
+------------------------------------------------------------
+No imports detected.
+
+
+7. CODE STRUCTURE
+------------------------------------------------------------
+Loops detected: 0
+Conditions detected: 1
+Return statements: 1
+Recursive: No
+
+
+8. ALGORITHM / PROCESSING PATTERN
+------------------------------------------------------------
+Linear Traversal / Aggregation
+
+Explanation:
+The code processes values sequentially and performs an accumulation or aggregation operation.
+
+
+9. INPUT → PROCESSING → OUTPUT
+------------------------------------------------------------
+INPUT:
+No explicit function input parameters were detected.
+
+PROCESSING:
+The program processes the input using the detected 'Linear Traversal / Aggregation' pattern.
+
+OUTPUT:
+The function produces an output using a return statement.
+
+
+10. HOW THE CODE WORKS
+------------------------------------------------------------
+The following explanation is generated from the
+structural analysis of the Python code:
+
+1. The function does not require input parameters.
+2. The variable 'start_time' is initialized with time().
+3. The code calls the 'chdir()' function.
+4. The variable 'ml_version' is initialized with '2016.12'.
+5. The variable 'meshlabserver_path' is initialized with 'C:\\Program Files\\VCG\\MeshLab'.
+6. The variable 'variable' is initialized with meshlabserver_path + the calculated value + the calculated value[...].
+7. The variable 'length' is initialized with radians().
+8. The variable 'tube_size' is initialized with the calculated value.
+9. The variable 'segments' is initialized with the calculated value.
+10. The variable 'inner_radius' is initialized with 2.0.
+11. The variable 'amplitude' is initialized with 4.2.
+12. The variable 'freq' is initialized with 4.
+13. The variable 'phase' is initialized with 270.
+14. The variable 'center' is initialized with 'r'.
+15. The variable 'start_pt' is initialized with 0.
+16. The variable 'increment' is initialized with format().
+17. The variable 'c_start_pt' is initialized with 0.
+18. The variable 'c_freq' is initialized with 5.
+19. The variable 'c_phase_shift' is initialized with 0.
+20. The variable 'c_phase' is initialized with the calculated value.
+21. The variable 'holes' is initialized with the calculated value.
+22. The variable 'web_thickness' is initialized with 0.5.
+23. The variable 'solid_radius' is initialized with 5.0.
+24. The variable 'faces_surface' is initialized with 50000.
+25. The variable 'voxel' is initialized with 0.5.
+26. The variable 'thickness' is initialized with 2.5.
+27. The variable 'faces_solid' is initialized with 200000.
+28. The variable 'size' is initialized with 75.
+29. The variable 'curve_max_size' is initialized with 2 * 1 + 1.5.
+30. The variable 'scale' is initialized with size - 2 * thickness + amplitude - tube_size[...] / curve_max_size.
+31. The variable 'file_color' is initialized with 'quatrefoil_color.ply'.
+32. The variable 'file_voronoi_surf' is initialized with 'quatrefoil_voronoi_surf.ply'.
+33. The variable 'file_voronoi_solid' is initialized with 'quatrefoil_voronoi_solid.ply'.
+34. The variable 'file_voronoi_color' is initialized with 'quatrefoil_voronoi_final.ply'.
+35. The variable 'quatrefoil_color' is initialized with FilterScript().
+36. The variable 'quatrefoil_voronoi_surf' is initialized with FilterScript().
+37. The variable 'quatrefoil_voronoi_solid' is initialized with FilterScript().
+38. The variable 'quatrefoil_voronoi_color' is initialized with FilterScript().
+39. The code calls the 'print()' function.
+40. The code calls the 'cube_open_hires()' function.
+41. The code calls the 'translate()' function.
+42. The variable 'r_func' is initialized with format().
+43. The code calls the 'function_cyl_co()' function.
+44. The variable 'max_radius' is initialized with sqrt().
+45. The variable 'q_func' is initialized with format().
+46. The code calls the 'vq_function()' function.
+47. The code calls the 'cyclic_rainbow()' function.
+48. The variable 'quatrefoil_func' is initialized with deform2curve().
+49. The code calls the 'merge_vert()' function.
+50. The code calls the 'delete_lower()' function.
+51. The code calls the 'run_script()' function.
+52. The code calls the 'print()' function.
+53. The code calls the 'vert_attr()' function.
+54. The code calls the 'cube_open_hires()' function.
+55. The code calls the 'all()' function.
+56. The code calls the 'selected()' function.
+57. The code calls the 'cylindrical_vert()' function.
+58. The code calls the 'translate()' function.
+59. The code calls the 'selected()' function.
+60. The code calls the 'function_cyl_co()' function.
+61. The code calls the 'vert_function()' function.
+62. The code calls the 'change()' function.
+63. The code calls the 'voronoi()' function.
+64. The code checks whether 'the calculated value == '1.3.4BETA'' is true.
+65. The variable 'sel_func' is initialized with format().
+66. If the condition is false, the alternative branch is executed.
+67. The variable 'sel_func' is initialized with format().
+68. The code calls the 'vert_function()' function.
+69. The code calls the 'invert()' function.
+70. The code calls the 'selected()' function.
+71. The code calls the 'laplacian()' function.
+72. The code calls the 'simplify()' function.
+73. The code calls the 'delete_lower()' function.
+74. The code calls the 'run_script()' function.
+75. The code calls the 'print()' function.
+76. The code calls the 'uniform_resampling()' function.
+77. The code calls the 'delete_lower()' function.
+78. The code calls the 'run_script()' function.
+79. The code calls the 'print()' function.
+80. The code calls the 'small_parts()' function.
+81. The code calls the 'unreferenced_vert()' function.
+82. The code calls the 'faces_from_nonmanifold_edges()' function.
+83. The code calls the 'split_vert_on_nonmanifold_face()' function.
+84. The code calls the 'close_holes()' function.
+85. The code calls the 'simplify()' function.
+86. The code calls the 'ls3loop()' function.
+87. The code calls the 'laplacian()' function.
+88. The code calls the 'vert_attr_2_meshes()' function.
+89. The code calls the 'delete_lower()' function.
+90. The code calls the 'run_script()' function.
+91. The code calls the 'print()' function.
+92. The function returns None.
+
+
+11. TIME COMPLEXITY
+------------------------------------------------------------
+O(1) - no loops or recursion detected
+
+Explanation:
+The estimated time complexity is O(1), meaning no input-dependent loop or recursion was detected.
+
+
+12. SPACE COMPLEXITY
+------------------------------------------------------------
+O(1) - no input-sized auxiliary structure detected
+
+Explanation:
+The code does not show an obvious input-sized auxiliary data structure, so its estimated auxiliary space usage is constant.
+
+
+============================================================
+                    END OF REPORT
+============================================================
+",0,0,0,0,0
+jaraco/svg.charts,svg/charts/graph.py,Graph.calculate_left_margin,"def calculate_left_margin(self):
+		""""""
+		Calculates the margin to the left of the plot area, setting
+		border_left.
+		""""""
+		bl = 7
+		# Check for Y labels
+		if self.rotate_y_labels:
+			max_y_label_height_px = self.y_label_font_size
+		else:
+			label_lengths = map(len, self.get_y_labels())
+			max_y_label_len = max(label_lengths)
+			max_y_label_height_px = 0.6 * max_y_label_len * self.y_label_font_size
+		if self.show_y_labels:
+			bl += max_y_label_height_px
+		if self.stagger_y_labels:
+			bl += max_y_label_height_px + 10
+		if self.show_y_title:
+			bl += self.y_title_font_size + 5
+		self.border_left = bl","Calculates the margin to the left of the plot area, setting
+		border_left.",['calculate_left_margin'],['self'],"['bl', 'label_lengths', 'max_y_label_height_px', 'max_y_label_len']","['get_y_labels', 'map', 'max']",[],0.0,4.0,0.0,False,O(1) - no loops or recursion detected,O(1) - no input-sized auxiliary structure detected,Linear Traversal / Aggregation,False,False,False,False,False,False,True,0.0,0.0,[],False,False,False,False,,"
+============================================================
+             PYTHON CODE INTELLIGENCE REPORT
+============================================================
+
+1. CODE OVERVIEW
+------------------------------------------------------------
+The provided Python code contains 1 function(s).
+
+Function(s):
+calculate_left_margin
+
+
+2. SOURCE CODE
+------------------------------------------------------------
+def calculate_left_margin(self):
+		""""""
+		Calculates the margin to the left of the plot area, setting
+		border_left.
+		""""""
+		bl = 7
+		# Check for Y labels
+		if self.rotate_y_labels:
+			max_y_label_height_px = self.y_label_font_size
+		else:
+			label_lengths = map(len, self.get_y_labels())
+			max_y_label_len = max(label_lengths)
+			max_y_label_height_px = 0.6 * max_y_label_len * self.y_label_font_size
+		if self.show_y_labels:
+			bl += max_y_label_height_px
+		if self.stagger_y_labels:
+			bl += max_y_label_height_px + 10
+		if self.show_y_title:
+			bl += self.y_title_font_size + 5
+		self.border_left = bl
+
+
+3. FUNCTION DESCRIPTION
+------------------------------------------------------------
+The detected function(s) are:
+
+calculate_left_margin
+
+The detected processing pattern is:
+
+Linear Traversal / Aggregation
+
+
+4. INPUT PARAMETERS
+------------------------------------------------------------
+self
+
+
+5. FUNCTION CALLS
+------------------------------------------------------------
+get_y_labels, map, max
+
+
+6. IMPORTS
+------------------------------------------------------------
+No imports detected.
+
+
+7. CODE STRUCTURE
+------------------------------------------------------------
+Loops detected: 0
+Conditions detected: 4
+Return statements: 0
+Recursive: No
+
+
+8. ALGORITHM / PROCESSING PATTERN
+------------------------------------------------------------
+Linear Traversal / Aggregation
+
+Explanation:
+The code processes values sequentially and performs an accumulation or aggregation operation.
+
+
+9. INPUT → PROCESSING → OUTPUT
+------------------------------------------------------------
+INPUT:
+The program receives self as input.
+
+PROCESSING:
+The program processes the input using the detected 'Linear Traversal / Aggregation' pattern.
+
+OUTPUT:
+The code performs processing and uses function calls to produce or display results.
+
+
+10. HOW THE CODE WORKS
+------------------------------------------------------------
+The following explanation is generated from the
+structural analysis of the Python code:
+
+1. The function accepts the input parameter 'self'.
+2. The variable 'bl' is initialized with 7.
+3. The code checks whether 'the calculated value' is true.
+4. The variable 'max_y_label_height_px' is initialized with the calculated value.
+5. If the condition is false, the alternative branch is executed.
+6. The variable 'label_lengths' is initialized with map().
+7. The variable 'max_y_label_len' is initialized with max().
+8. The variable 'max_y_label_height_px' is initialized with 0.6 * max_y_label_len * the calculated value.
+9. The code checks whether 'the calculated value' is true.
+10. The variable 'bl' is increased using max_y_label_height_px.
+11. The code checks whether 'the calculated value' is true.
+12. The variable 'bl' is increased using max_y_label_height_px + 10.
+13. The code checks whether 'the calculated value' is true.
+14. The variable 'bl' is increased using the calculated value + 5.
+15. The variable 'border_left' is initialized with bl.
+
+
+11. TIME COMPLEXITY
+------------------------------------------------------------
+O(1) - no loops or recursion detected
+
+Explanation:
+The estimated time complexity is O(1), meaning no input-dependent loop or recursion was detected.
+
+
+12. SPACE COMPLEXITY
+------------------------------------------------------------
+O(1) - no input-sized auxiliary structure detected
+
+Explanation:
+The code does not show an obvious input-sized auxiliary data structure, so its estimated auxiliary space usage is constant.
+
+
+============================================================
+                    END OF REPORT
+============================================================
+",0,0,0,0,0
+apache/airflow,airflow/contrib/hooks/salesforce_hook.py,SalesforceHook._to_timestamp,"def _to_timestamp(cls, column):
+        """"""
+        Convert a column of a dataframe to UNIX timestamps if applicable
+
+        :param column: A Series object representing a column of a dataframe.
+        :type column: pd.Series
+        :return: a new series that maintains the same index as the original
+        :rtype: pd.Series
+        """"""
+        # try and convert the column to datetimes
+        # the column MUST have a four digit year somewhere in the string
+        # there should be a better way to do this,
+        # but just letting pandas try and convert every column without a format
+        # caused it to convert floats as well
+        # For example, a column of integers
+        # between 0 and 10 are turned into timestamps
+        # if the column cannot be converted,
+        # just return the original column untouched
+        try:
+            column = pd.to_datetime(column)
+        except ValueError:
+            log = LoggingMixin().log
+            log.warning(""Could not convert field to timestamps: %s"", column.name)
+            return column
+
+        # now convert the newly created datetimes into timestamps
+        # we have to be careful here
+        # because NaT cannot be converted to a timestamp
+        # so we have to return NaN
+        converted = []
+        for value in column:
+            try:
+                converted.append(value.timestamp())
+            except (ValueError, AttributeError):
+                converted.append(pd.np.NaN)
+
+        return pd.Series(converted, index=column.index)","Convert a column of a dataframe to UNIX timestamps if applicable
+
+        :param column: A Series object representing a column of a dataframe.
+        :type column: pd.Series
+        :return: a new series that maintains the same index as the original
+        :rtype: pd.Series",['_to_timestamp'],"['cls', 'column']","['column', 'converted', 'log']","['LoggingMixin', 'Series', 'append', 'timestamp', 'to_datetime', 'warning']",[],1.0,0.0,2.0,False,O(n) - single loop traversal detected,O(n) - a data structure may grow with input,Loop-based Processing,True,False,False,False,False,False,False,1.0,1.0,[],False,False,True,False,,"
+============================================================
+             PYTHON CODE INTELLIGENCE REPORT
+============================================================
+
+1. CODE OVERVIEW
+------------------------------------------------------------
+The provided Python code contains 1 function(s).
+
+Function(s):
+_to_timestamp
+
+
+2. SOURCE CODE
+------------------------------------------------------------
+def _to_timestamp(cls, column):
+        """"""
+        Convert a column of a dataframe to UNIX timestamps if applicable
+
+        :param column: A Series object representing a column of a dataframe.
+        :type column: pd.Series
+        :return: a new series that maintains the same index as the original
+        :rtype: pd.Series
+        """"""
+        # try and convert the column to datetimes
+        # the column MUST have a four digit year somewhere in the string
+        # there should be a better way to do this,
+        # but just letting pandas try and convert every column without a format
+        # caused it to convert floats as well
+        # For example, a column of integers
+        # between 0 and 10 are turned into timestamps
+        # if the column cannot be converted,
+        # just return the original column untouched
+        try:
+            column = pd.to_datetime(column)
+        except ValueError:
+            log = LoggingMixin().log
+            log.warning(""Could not convert field to timestamps: %s"", column.name)
+            return column
+
+        # now convert the newly created datetimes into timestamps
+        # we have to be careful here
+        # because NaT cannot be converted to a timestamp
+        # so we have to return NaN
+        converted = []
+        for value in column:
+            try:
+                converted.append(value.timestamp())
+            except (ValueError, AttributeError):
+                converted.append(pd.np.NaN)
+
+        return pd.Series(converted, index=column.index)
+
+
+3. FUNCTION DESCRIPTION
+------------------------------------------------------------
+The detected function(s) are:
+
+_to_timestamp
+
+The detected processing pattern is:
+
+Loop-based Processing
+
+
+4. INPUT PARAMETERS
+------------------------------------------------------------
+cls, column
+
+
+5. FUNCTION CALLS
+------------------------------------------------------------
+LoggingMixin, Series, append, timestamp, to_datetime, warning
+
+
+6. IMPORTS
+------------------------------------------------------------
+No imports detected.
+
+
+7. CODE STRUCTURE
+------------------------------------------------------------
+Loops detected: 1
+Conditions detected: 0
+Return statements: 2
+Recursive: No
+
+
+8. ALGORITHM / PROCESSING PATTERN
+------------------------------------------------------------
+Loop-based Processing
+
+Explanation:
+The code processes data iteratively using a loop.
+
+
+9. INPUT → PROCESSING → OUTPUT
+------------------------------------------------------------
+INPUT:
+The program receives cls, column as input.
+
+PROCESSING:
+The program processes the input using the detected 'Loop-based Processing' pattern.
+
+OUTPUT:
+The function produces an output using a return statement.
+
+
+10. HOW THE CODE WORKS
+------------------------------------------------------------
+The following explanation is generated from the
+structural analysis of the Python code:
+
+1. The function accepts the input parameters 'cls', 'column'.
+2. The variable 'converted' is initialized with the calculated value.
+3. The code traverses column one element at a time using 'value'.
+4. The function returns Series().
+
+
+11. TIME COMPLEXITY
+------------------------------------------------------------
+O(n) - single loop traversal detected
+
+Explanation:
+The estimated time complexity is O(n). The code contains a single detected traversal, so processing can grow approximately linearly with the input size.
+
+
+12. SPACE COMPLEXITY
+------------------------------------------------------------
+O(n) - a data structure may grow with input
+
+Explanation:
+The code may require memory that grows with the input size. This can occur when additional storage is required for collections or operations.
+
+
+============================================================
+                    END OF REPORT
+============================================================
+",0,0,0,0,0
+bloomreach/s4cmd,s4cmd.py,ThreadUtil._verify_file_size,"def _verify_file_size(self, obj, downloaded_file):
+    '''Verify the file size of the downloaded file.'''
+    file_size = os.path.getsize(downloaded_file)
+    if int(obj['ContentLength']) != file_size:
+      raise RetryFailure('Downloaded file size inconsistent: %s' % (repr(obj)))",Verify the file size of the downloaded file.,['_verify_file_size'],"['downloaded_file', 'obj', 'self']",['file_size'],"['RetryFailure', 'getsize', 'int', 'repr']",[],0.0,1.0,0.0,False,O(1) - no loops or recursion detected,O(1) - no input-sized auxiliary structure detected,Basic Processing,False,False,False,False,False,False,False,0.0,0.0,[],False,False,False,False,,"
+============================================================
+             PYTHON CODE INTELLIGENCE REPORT
+============================================================
+
+1. CODE OVERVIEW
+------------------------------------------------------------
+The provided Python code contains 1 function(s).
+
+Function(s):
+_verify_file_size
+
+
+2. SOURCE CODE
+------------------------------------------------------------
+def _verify_file_size(self, obj, downloaded_file):
+    '''Verify the file size of the downloaded file.'''
+    file_size = os.path.getsize(downloaded_file)
+    if int(obj['ContentLength']) != file_size:
+      raise RetryFailure('Downloaded file size inconsistent: %s' % (repr(obj)))
+
+
+3. FUNCTION DESCRIPTION
+------------------------------------------------------------
+The detected function(s) are:
+
+_verify_file_size
+
+The detected processing pattern is:
+
+Basic Processing
+
+
+4. INPUT PARAMETERS
+------------------------------------------------------------
+downloaded_file, obj, self
+
+
+5. FUNCTION CALLS
+------------------------------------------------------------
+RetryFailure, getsize, int, repr
+
+
+6. IMPORTS
+------------------------------------------------------------
+No imports detected.
+
+
+7. CODE STRUCTURE
+------------------------------------------------------------
+Loops detected: 0
+Conditions detected: 1
+Return statements: 0
+Recursive: No
+
+
+8. ALGORITHM / PROCESSING PATTERN
+------------------------------------------------------------
+Basic Processing
+
+Explanation:
+The code performs basic operations without detected loops, recursion, or specialized algorithmic patterns.
+
+
+9. INPUT → PROCESSING → OUTPUT
+------------------------------------------------------------
+INPUT:
+The program receives downloaded_file, obj, self as input.
+
+PROCESSING:
+The program processes the input using the detected 'Basic Processing' pattern.
+
+OUTPUT:
+The code performs processing and uses function calls to produce or display results.
+
+
+10. HOW THE CODE WORKS
+------------------------------------------------------------
+The following explanation is generated from the
+structural analysis of the Python code:
+
+1. The function accepts the input parameters 'self', 'obj', 'downloaded_file'.
+2. The variable 'file_size' is initialized with getsize().
+3. The code checks whether 'int() != file_size' is true.
+
+
+11. TIME COMPLEXITY
+------------------------------------------------------------
+O(1) - no loops or recursion detected
+
+Explanation:
+The estimated time complexity is O(1), meaning no input-dependent loop or recursion was detected.
+
+
+12. SPACE COMPLEXITY
+------------------------------------------------------------
+O(1) - no input-sized auxiliary structure detected
+
+Explanation:
+The code does not show an obvious input-sized auxiliary data structure, so its estimated auxiliary space usage is constant.
+
+
+============================================================
+                    END OF REPORT
+============================================================
+",0,0,0,0,0
+dialoguemd/multi-method,dialogue/multi_method/__init__.py,multi,"def multi(dispatch_fn, default=None):
+    """"""A decorator for a function to dispatch on.
+
+    The value returned by the dispatch function is used to look up the
+    implementation function based on its dispatch key.
+
+    The dispatch function is available using the `dispatch_fn` function.
+    """"""
+
+    def _inner(*args, **kwargs):
+        dispatch_value = dispatch_fn(*args, **kwargs)
+        f = _inner.__multi__.get(dispatch_value, _inner.__multi_default__)
+        if f is None:
+            raise Exception(
+                f""No implementation of {dispatch_fn.__name__} ""
+                f""for dispatch value {dispatch_value}""
+            )
+        return f(*args, **kwargs)
+
+    _inner.__multi__ = {}
+    _inner.__multi_default__ = default
+    _inner.__dispatch_fn__ = dispatch_fn
+    return _inner","A decorator for a function to dispatch on.
+
+    The value returned by the dispatch function is used to look up the
+    implementation function based on its dispatch key.
+
+    The dispatch function is available using the `dispatch_fn` function.","['_inner', 'multi']","['default', 'dispatch_fn']","['dispatch_value', 'f']","['Exception', 'dispatch_fn', 'f', 'get']",[],0.0,1.0,2.0,False,O(1) - no loops or recursion detected,O(1) - no input-sized auxiliary structure detected,Basic Processing,False,False,False,False,False,False,False,0.0,0.0,[],False,False,False,False,,"
+============================================================
+             PYTHON CODE INTELLIGENCE REPORT
+============================================================
+
+1. CODE OVERVIEW
+------------------------------------------------------------
+The provided Python code contains 2 function(s).
+
+Function(s):
+_inner, multi
+
+
+2. SOURCE CODE
+------------------------------------------------------------
+def multi(dispatch_fn, default=None):
+    """"""A decorator for a function to dispatch on.
+
+    The value returned by the dispatch function is used to look up the
+    implementation function based on its dispatch key.
+
+    The dispatch function is available using the `dispatch_fn` function.
+    """"""
+
+    def _inner(*args, **kwargs):
+        dispatch_value = dispatch_fn(*args, **kwargs)
+        f = _inner.__multi__.get(dispatch_value, _inner.__multi_default__)
+        if f is None:
+            raise Exception(
+                f""No implementation of {dispatch_fn.__name__} ""
+                f""for dispatch value {dispatch_value}""
+            )
+        return f(*args, **kwargs)
+
+    _inner.__multi__ = {}
+    _inner.__multi_default__ = default
+    _inner.__dispatch_fn__ = dispatch_fn
+    return _inner
+
+
+3. FUNCTION DESCRIPTION
+------------------------------------------------------------
+The detected function(s) are:
+
+_inner, multi
+
+The detected processing pattern is:
+
+Basic Processing
+
+
+4. INPUT PARAMETERS
+------------------------------------------------------------
+default, dispatch_fn
+
+
+5. FUNCTION CALLS
+------------------------------------------------------------
+Exception, dispatch_fn, f, get
+
+
+6. IMPORTS
+------------------------------------------------------------
+No imports detected.
+
+
+7. CODE STRUCTURE
+------------------------------------------------------------
+Loops detected: 0
+Conditions detected: 1
+Return statements: 2
+Recursive: No
+
+
+8. ALGORITHM / PROCESSING PATTERN
+------------------------------------------------------------
+Basic Processing
+
+Explanation:
+The code performs basic operations without detected loops, recursion, or specialized algorithmic patterns.
+
+
+9. INPUT → PROCESSING → OUTPUT
+------------------------------------------------------------
+INPUT:
+The program receives default, dispatch_fn as input.
+
+PROCESSING:
+The program processes the input using the detected 'Basic Processing' pattern.
+
+OUTPUT:
+The function produces an output using a return statement.
+
+
+10. HOW THE CODE WORKS
+------------------------------------------------------------
+The following explanation is generated from the
+structural analysis of the Python code:
+
+1. The function accepts the input parameters 'dispatch_fn', 'default'.
+2. The variable '__multi__' is initialized with the calculated value.
+3. The variable '__multi_default__' is initialized with default.
+4. The variable '__dispatch_fn__' is initialized with dispatch_fn.
+5. The function returns _inner.
+
+
+11. TIME COMPLEXITY
+------------------------------------------------------------
+O(1) - no loops or recursion detected
+
+Explanation:
+The estimated time complexity is O(1), meaning no input-dependent loop or recursion was detected.
+
+
+12. SPACE COMPLEXITY
+------------------------------------------------------------
+O(1) - no input-sized auxiliary structure detected
+
+Explanation:
+The code does not show an obvious input-sized auxiliary data structure, so its estimated auxiliary space usage is constant.
+
+
+============================================================
+                    END OF REPORT
+============================================================
+",0,0,0,0,0
+mdgoldberg/sportsref,sportsref/nba/players.py,Player.hand,"def hand(self):
+        """"""Returns the player's handedness.
+        :returns: 'L' for left-handed, 'R' for right-handed.
+        """"""
+        doc = self.get_main_doc()
+        hand = re.search(r'Shoots:\s*(L|R)', doc.text()).group(1)
+        return hand","Returns the player's handedness.
+        :returns: 'L' for left-handed, 'R' for right-handed.",['hand'],['self'],"['doc', 'hand']","['get_main_doc', 'group', 'search', 'text']",[],0.0,0.0,1.0,False,O(1) - no loops or recursion detected,O(1) - no input-sized auxiliary structure detected,Basic Processing,False,False,False,False,False,False,False,0.0,0.0,[],False,False,False,False,,"
+============================================================
+             PYTHON CODE INTELLIGENCE REPORT
+============================================================
+
+1. CODE OVERVIEW
+------------------------------------------------------------
+The provided Python code contains 1 function(s).
+
+Function(s):
+hand
+
+
+2. SOURCE CODE
+------------------------------------------------------------
+def hand(self):
+        """"""Returns the player's handedness.
+        :returns: 'L' for left-handed, 'R' for right-handed.
+        """"""
+        doc = self.get_main_doc()
+        hand = re.search(r'Shoots:\s*(L|R)', doc.text()).group(1)
+        return hand
+
+
+3. FUNCTION DESCRIPTION
+------------------------------------------------------------
+The detected function(s) are:
+
+hand
+
+The detected processing pattern is:
+
+Basic Processing
+
+
+4. INPUT PARAMETERS
+------------------------------------------------------------
+self
+
+
+5. FUNCTION CALLS
+------------------------------------------------------------
+get_main_doc, group, search, text
+
+
+6. IMPORTS
+------------------------------------------------------------
+No imports detected.
+
+
+7. CODE STRUCTURE
+------------------------------------------------------------
+Loops detected: 0
+Conditions detected: 0
+Return statements: 1
+Recursive: No
+
+
+8. ALGORITHM / PROCESSING PATTERN
+------------------------------------------------------------
+Basic Processing
+
+Explanation:
+The code performs basic operations without detected loops, recursion, or specialized algorithmic patterns.
+
+
+9. INPUT → PROCESSING → OUTPUT
+------------------------------------------------------------
+INPUT:
+The program receives self as input.
+
+PROCESSING:
+The program processes the input using the detected 'Basic Processing' pattern.
+
+OUTPUT:
+The function produces an output using a return statement.
+
+
+10. HOW THE CODE WORKS
+------------------------------------------------------------
+The following explanation is generated from the
+structural analysis of the Python code:
+
+1. The function accepts the input parameter 'self'.
+2. The variable 'doc' is initialized with get_main_doc().
+3. The variable 'hand' is initialized with group().
+4. The function returns hand.
+
+
+11. TIME COMPLEXITY
+------------------------------------------------------------
+O(1) - no loops or recursion detected
+
+Explanation:
+The estimated time complexity is O(1), meaning no input-dependent loop or recursion was detected.
+
+
+12. SPACE COMPLEXITY
+------------------------------------------------------------
+O(1) - no input-sized auxiliary structure detected
+
+Explanation:
+The code does not show an obvious input-sized auxiliary data structure, so its estimated auxiliary space usage is constant.
+
+
+============================================================
+                    END OF REPORT
+============================================================
+",0,0,0,0,0
+rwl/godot,godot/base_graph.py,BaseGraph.get_node,"def get_node(self, ID):
+        """""" Returns the node with the given ID or None.
+        """"""
+        for node in self.nodes:
+            if node.ID == str(ID):
+                return node
+        return None",Returns the node with the given ID or None.,['get_node'],"['ID', 'self']",[],['str'],[],1.0,1.0,2.0,False,O(n) - single loop traversal detected,O(1) - no input-sized auxiliary structure detected,Linear Search / Traversal,True,False,False,False,False,True,False,1.0,1.0,[],False,False,False,False,,"
+============================================================
+             PYTHON CODE INTELLIGENCE REPORT
+============================================================
+
+1. CODE OVERVIEW
+------------------------------------------------------------
+The provided Python code contains 1 function(s).
+
+Function(s):
+get_node
+
+
+2. SOURCE CODE
+------------------------------------------------------------
+def get_node(self, ID):
+        """""" Returns the node with the given ID or None.
+        """"""
+        for node in self.nodes:
+            if node.ID == str(ID):
+                return node
+        return None
+
+
+3. FUNCTION DESCRIPTION
+------------------------------------------------------------
+The detected function(s) are:
+
+get_node
+
+The detected processing pattern is:
+
+Linear Search / Traversal
+
+
+4. INPUT PARAMETERS
+------------------------------------------------------------
+ID, self
+
+
+5. FUNCTION CALLS
+------------------------------------------------------------
+str
+
+
+6. IMPORTS
+------------------------------------------------------------
+No imports detected.
+
+
+7. CODE STRUCTURE
+------------------------------------------------------------
+Loops detected: 1
+Conditions detected: 1
+Return statements: 2
+Recursive: No
+
+
+8. ALGORITHM / PROCESSING PATTERN
+------------------------------------------------------------
+Linear Search / Traversal
+
+Explanation:
+The code follows a sequential search or traversal strategy. Elements are examined one at a time until the required condition is satisfied or the collection is completely processed.
+
+
+9. INPUT → PROCESSING → OUTPUT
+------------------------------------------------------------
+INPUT:
+The program receives ID, self as input.
+
+PROCESSING:
+The program processes the input using the detected 'Linear Search / Traversal' pattern.
+
+OUTPUT:
+The function produces an output using a return statement.
+
+
+10. HOW THE CODE WORKS
+------------------------------------------------------------
+The following explanation is generated from the
+structural analysis of the Python code:
+
+1. The function accepts the input parameters 'self', 'ID'.
+2. The function traverses the input collection one element at a time.
+3. For each element, the current value is compared with the target value.
+4. The code checks whether 'the calculated value == str()' is true.
+5. The function returns node.
+6. The function returns None.
+
+
+11. TIME COMPLEXITY
+------------------------------------------------------------
+O(n) - single loop traversal detected
+
+Explanation:
+The estimated time complexity is O(n). The code contains a single detected traversal, so processing can grow approximately linearly with the input size.
+
+
+12. SPACE COMPLEXITY
+------------------------------------------------------------
+O(1) - no input-sized auxiliary structure detected
+
+Explanation:
+The code does not show an obvious input-sized auxiliary data structure, so its estimated auxiliary space usage is constant.
+
+
+============================================================
+                    END OF REPORT
+============================================================
+",0,0,0,0,0
+respondcreate/django-versatileimagefield,versatileimagefield/fields.py,VersatileImageField.pre_save,"def pre_save(self, model_instance, add):
+        """"""Return field's value just before saving.""""""
+        file = super(VersatileImageField, self).pre_save(model_instance, add)
+        self.update_ppoi_field(model_instance)
+        return file",Return field's value just before saving.,['pre_save'],"['add', 'model_instance', 'self']",['file'],"['pre_save', 'super', 'update_ppoi_field']",[],0.0,0.0,1.0,False,O(1) - no loops or recursion detected,O(1) - no input-sized auxiliary structure detected,Basic Processing,False,False,False,False,False,False,False,0.0,0.0,[],False,False,False,False,,"
+============================================================
+             PYTHON CODE INTELLIGENCE REPORT
+============================================================
+
+1. CODE OVERVIEW
+------------------------------------------------------------
+The provided Python code contains 1 function(s).
+
+Function(s):
+pre_save
+
+
+2. SOURCE CODE
+------------------------------------------------------------
+def pre_save(self, model_instance, add):
+        """"""Return field's value just before saving.""""""
+        file = super(VersatileImageField, self).pre_save(model_instance, add)
+        self.update_ppoi_field(model_instance)
+        return file
+
+
+3. FUNCTION DESCRIPTION
+------------------------------------------------------------
+The detected function(s) are:
+
+pre_save
+
+The detected processing pattern is:
+
+Basic Processing
+
+
+4. INPUT PARAMETERS
+------------------------------------------------------------
+add, model_instance, self
+
+
+5. FUNCTION CALLS
+------------------------------------------------------------
+pre_save, super, update_ppoi_field
+
+
+6. IMPORTS
+------------------------------------------------------------
+No imports detected.
+
+
+7. CODE STRUCTURE
+------------------------------------------------------------
+Loops detected: 0
+Conditions detected: 0
+Return statements: 1
+Recursive: No
+
+
+8. ALGORITHM / PROCESSING PATTERN
+------------------------------------------------------------
+Basic Processing
+
+Explanation:
+The code performs basic operations without detected loops, recursion, or specialized algorithmic patterns.
+
+
+9. INPUT → PROCESSING → OUTPUT
+------------------------------------------------------------
+INPUT:
+The program receives add, model_instance, self as input.
+
+PROCESSING:
+The program processes the input using the detected 'Basic Processing' pattern.
+
+OUTPUT:
+The function produces an output using a return statement.
+
+
+10. HOW THE CODE WORKS
+------------------------------------------------------------
+The following explanation is generated from the
+structural analysis of the Python code:
+
+1. The function accepts the input parameters 'self', 'model_instance', 'add'.
+2. The variable 'file' is initialized with pre_save().
+3. The code calls the 'update_ppoi_field()' function.
+4. The function returns file.
+
+
+11. TIME COMPLEXITY
+------------------------------------------------------------
+O(1) - no loops or recursion detected
+
+Explanation:
+The estimated time complexity is O(1), meaning no input-dependent loop or recursion was detected.
+
+
+12. SPACE COMPLEXITY
+------------------------------------------------------------
+O(1) - no input-sized auxiliary structure detected
+
+Explanation:
+The code does not show an obvious input-sized auxiliary data structure, so its estimated auxiliary space usage is constant.
+
+
+============================================================
+                    END OF REPORT
+============================================================
+",0,0,0,0,0
+yandex/yandex-tank,yandextank/common/util.py,splitstring,"def splitstring(string):
+    """"""
+    >>> string = 'apple orange ""banana tree"" green'
+    >>> splitstring(string)
+    ['apple', 'orange', 'green', '""banana tree""']
+    """"""
+    patt = re.compile(r'""[\w ]+""')
+    if patt.search(string):
+        quoted_item = patt.search(string).group()
+        newstring = patt.sub('', string)
+        return newstring.split() + [quoted_item]
+    else:
+        return string.split()",">>> string = 'apple orange ""banana tree"" green'
+    >>> splitstring(string)
+    ['apple', 'orange', 'green', '""banana tree""']",['splitstring'],['string'],"['newstring', 'patt', 'quoted_item']","['compile', 'group', 'search', 'split', 'sub']",[],0.0,1.0,2.0,False,O(1) - no loops or recursion detected,O(1) - no input-sized auxiliary structure detected,Basic Processing,False,False,False,False,False,False,False,0.0,0.0,[],False,False,False,False,,"
+============================================================
+             PYTHON CODE INTELLIGENCE REPORT
+============================================================
+
+1. CODE OVERVIEW
+------------------------------------------------------------
+The provided Python code contains 1 function(s).
+
+Function(s):
+splitstring
+
+
+2. SOURCE CODE
+------------------------------------------------------------
+def splitstring(string):
+    """"""
+    >>> string = 'apple orange ""banana tree"" green'
+    >>> splitstring(string)
+    ['apple', 'orange', 'green', '""banana tree""']
+    """"""
+    patt = re.compile(r'""[\w ]+""')
+    if patt.search(string):
+        quoted_item = patt.search(string).group()
+        newstring = patt.sub('', string)
+        return newstring.split() + [quoted_item]
+    else:
+        return string.split()
+
+
+3. FUNCTION DESCRIPTION
+------------------------------------------------------------
+The detected function(s) are:
+
+splitstring
+
+The detected processing pattern is:
+
+Basic Processing
+
+
+4. INPUT PARAMETERS
+------------------------------------------------------------
+string
+
+
+5. FUNCTION CALLS
+------------------------------------------------------------
+compile, group, search, split, sub
+
+
+6. IMPORTS
+------------------------------------------------------------
+No imports detected.
+
+
+7. CODE STRUCTURE
+------------------------------------------------------------
+Loops detected: 0
+Conditions detected: 1
+Return statements: 2
+Recursive: No
+
+
+8. ALGORITHM / PROCESSING PATTERN
+------------------------------------------------------------
+Basic Processing
+
+Explanation:
+The code performs basic operations without detected loops, recursion, or specialized algorithmic patterns.
+
+
+9. INPUT → PROCESSING → OUTPUT
+------------------------------------------------------------
+INPUT:
+The program receives string as input.
+
+PROCESSING:
+The program processes the input using the detected 'Basic Processing' pattern.
+
+OUTPUT:
+The function produces an output using a return statement.
+
+
+10. HOW THE CODE WORKS
+------------------------------------------------------------
+The following explanation is generated from the
+structural analysis of the Python code:
+
+1. The function accepts the input parameter 'string'.
+2. The variable 'patt' is initialized with compile().
+3. The code checks whether 'search()' is true.
+4. The variable 'quoted_item' is initialized with group().
+5. The variable 'newstring' is initialized with sub().
+6. The function returns split() + the calculated value.
+7. If the condition is false, the alternative branch is executed.
+8. The function returns split().
+
+
+11. TIME COMPLEXITY
+------------------------------------------------------------
+O(1) - no loops or recursion detected
+
+Explanation:
+The estimated time complexity is O(1), meaning no input-dependent loop or recursion was detected.
+
+
+12. SPACE COMPLEXITY
+------------------------------------------------------------
+O(1) - no input-sized auxiliary structure detected
+
+Explanation:
+The code does not show an obvious input-sized auxiliary data structure, so its estimated auxiliary space usage is constant.
+
+
+============================================================
+                    END OF REPORT
+============================================================
+",0,0,0,0,0
+MaxStrange/AudioSegment,audiosegment.py,AudioSegment.spectrogram,"def spectrogram(self, start_s=None, duration_s=None, start_sample=None, num_samples=None,
+                    window_length_s=None, window_length_samples=None, overlap=0.5, window=('tukey', 0.25)):
+        """"""
+        Does a series of FFTs from `start_s` or `start_sample` for `duration_s` or `num_samples`.
+        Effectively, transforms a slice of the AudioSegment into the frequency domain across different
+        time bins.
+
+        .. code-block:: python
+
+            # Example for plotting a spectrogram using this function
+            import audiosegment
+            import matplotlib.pyplot as plt
+
+            #...
+            seg = audiosegment.from_file(""somebodytalking.wav"")
+            freqs, times, amplitudes = seg.spectrogram(window_length_s=0.03, overlap=0.5)
+            amplitudes = 10 * np.log10(amplitudes + 1e-9)
+
+            # Plot
+            plt.pcolormesh(times, freqs, amplitudes)
+            plt.xlabel(""Time in Seconds"")
+            plt.ylabel(""Frequency in Hz"")
+            plt.show()
+
+        .. image:: images/spectrogram.png
+
+        :param start_s: The start time. Starts at the beginning if neither this nor `start_sample` is specified.
+        :param duration_s: The duration of the spectrogram in seconds. Goes to the end if neither this nor
+                           `num_samples` is specified.
+        :param start_sample: The index of the first sample to use. Starts at the beginning if neither this nor
+                             `start_s` is specified.
+        :param num_samples: The number of samples in the spectrogram. Goes to the end if neither this nor
+                            `duration_s` is specified.
+        :param window_length_s: The length of each FFT in seconds. If the total number of samples in the spectrogram
+                                is not a multiple of the window length in samples, the last window will be zero-padded.
+        :param window_length_samples: The length of each FFT in number of samples. If the total number of samples in the
+                                spectrogram is not a multiple of the window length in samples, the last window will
+                                be zero-padded.
+        :param overlap: The fraction of each window to overlap.
+        :param window: See Scipy's spectrogram-function_.
+                       This parameter is passed as-is directly into the Scipy spectrogram function. It's documentation is reproduced here:
+                       Desired window to use. If window is a string or tuple, it is passed to get_window to generate the window values,
+                       which are DFT-even by default. See get_window for a list of windows and required parameters.
+                       If window is array_like it will be used directly as the window and its length must be
+                       `window_length_samples`.
+                       Defaults to a Tukey window with shape parameter of 0.25.
+        :returns: Three np.ndarrays: The frequency values in Hz (the y-axis in a spectrogram), the time values starting
+                  at start time and then increasing by `duration_s` each step (the x-axis in a spectrogram), and
+                  the dB of each time/frequency bin as a 2D array of shape [len(frequency values), len(duration)].
+        :raises ValueError: If `start_s` and `start_sample` are both specified, if `duration_s` and `num_samples` are both
+                            specified, if the first window's duration plus start time lead to running off the end
+                            of the AudioSegment, or if `window_length_s` and `window_length_samples` are either
+                            both specified or if they are both not specified.
+
+        .. _spectrogram-function: https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.spectrogram.html
+        """"""
+        if start_s is not None and start_sample is not None:
+            raise ValueError(""Only one of start_s and start_sample may be specified."")
+        if duration_s is not None and num_samples is not None:
+            raise ValueError(""Only one of duration_s and num_samples may be specified."")
+        if window_length_s is not None and window_length_samples is not None:
+            raise ValueError(""Only one of window_length_s and window_length_samples may be specified."")
+        if window_length_s is None and window_length_samples is None:
+            raise ValueError(""You must specify a window length, either in window_length_s or in window_length_samples."")
+
+        # Determine the start sample
+        if start_s is None and start_sample is None:
+            start_sample = 0
+        elif start_s is not None:
+            start_sample = int(round(start_s * self.frame_rate))
+
+        # Determine the number of samples
+        if duration_s is None and num_samples is None:
+            num_samples = len(self.get_array_of_samples()) - int(start_sample)
+        elif duration_s is not None:
+            num_samples = int(round(duration_s * self.frame_rate))
+
+        # Determine the number of samples per window
+        if window_length_s is not None:
+            window_length_samples = int(round(window_length_s * self.frame_rate))
+
+        # Check validity of number of samples
+        if start_sample + num_samples > len(self.get_array_of_samples()):
+            raise ValueError(""The combination of start and duration will run off the end of the AudioSegment object."")
+
+        # Create a Numpy Array out of the correct samples
+        arr = self.to_numpy_array()[start_sample:start_sample+num_samples]
+
+        # Use Scipy spectrogram and return
+        fs, ts, sxx = signal.spectrogram(arr, self.frame_rate, scaling='spectrum', nperseg=window_length_samples,
+                                             noverlap=int(round(overlap * window_length_samples)),
+                                             mode='magnitude', window=window)
+        return fs, ts, sxx","Does a series of FFTs from `start_s` or `start_sample` for `duration_s` or `num_samples`.
+        Effectively, transforms a slice of the AudioSegment into the frequency domain across different
+        time bins.
+
+        .. code-block:: python
+
+            # Example for plotting a spectrogram using this function
+            import audiosegment
+            import matplotlib.pyplot as plt
+
+            #...
+            seg = audiosegment.from_file(""somebodytalking.wav"")
+            freqs, times, amplitudes = seg.spectrogram(window_length_s=0.03, overlap=0.5)
+            amplitudes = 10 * np.log10(amplitudes + 1e-9)
+
+            # Plot
+            plt.pcolormesh(times, freqs, amplitudes)
+            plt.xlabel(""Time in Seconds"")
+            plt.ylabel(""Frequency in Hz"")
+            plt.show()
+
+        .. image:: images/spectrogram.png
+
+        :param start_s: The start time. Starts at the beginning if neither this nor `start_sample` is specified.
+        :param duration_s: The duration of the spectrogram in seconds. Goes to the end if neither this nor
+                           `num_samples` is specified.
+        :param start_sample: The index of the first sample to use. Starts at the beginning if neither this nor
+                             `start_s` is specified.
+        :param num_samples: The number of samples in the spectrogram. Goes to the end if neither this nor
+                            `duration_s` is specified.
+        :param window_length_s: The length of each FFT in seconds. If the total number of samples in the spectrogram
+                                is not a multiple of the window length in samples, the last window will be zero-padded.
+        :param window_length_samples: The length of each FFT in number of samples. If the total number of samples in the
+                                spectrogram is not a multiple of the window length in samples, the last window will
+                                be zero-padded.
+        :param overlap: The fraction of each window to overlap.
+        :param window: See Scipy's spectrogram-function_.
+                       This parameter is passed as-is directly into the Scipy spectrogram function. It's documentation is reproduced here:
+                       Desired window to use. If window is a string or tuple, it is passed to get_window to generate the window values,
+                       which are DFT-even by default. See get_window for a list of windows and required parameters.
+                       If window is array_like it will be used directly as the window and its length must be
+                       `window_length_samples`.
+                       Defaults to a Tukey window with shape parameter of 0.25.
+        :returns: Three np.ndarrays: The frequency values in Hz (the y-axis in a spectrogram), the time values starting
+                  at start time and then increasing by `duration_s` each step (the x-axis in a spectrogram), and
+                  the dB of each time/frequency bin as a 2D array of shape [len(frequency values), len(duration)].
+        :raises ValueError: If `start_s` and `start_sample` are both specified, if `duration_s` and `num_samples` are both
+                            specified, if the first window's duration plus start time lead to running off the end
+                            of the AudioSegment, or if `window_length_s` and `window_length_samples` are either
+                            both specified or if they are both not specified.
+
+        .. _spectrogram-function: https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.spectrogram.html",['spectrogram'],"['duration_s', 'num_samples', 'overlap', 'self', 'start_s', 'start_sample', 'window', 'window_length_s', 'window_length_samples']","['arr', 'num_samples', 'start_sample', 'window_length_samples']","['ValueError', 'get_array_of_samples', 'int', 'len', 'round', 'spectrogram', 'to_numpy_array']",[],0.0,10.0,1.0,False,O(1) - no loops or recursion detected,O(1) - no input-sized auxiliary structure detected,Linear Traversal / Aggregation,False,False,False,False,False,False,True,0.0,0.0,[],False,False,False,False,,"
+============================================================
+             PYTHON CODE INTELLIGENCE REPORT
+============================================================
+
+1. CODE OVERVIEW
+------------------------------------------------------------
+The provided Python code contains 1 function(s).
+
+Function(s):
+spectrogram
+
+
+2. SOURCE CODE
+------------------------------------------------------------
+def spectrogram(self, start_s=None, duration_s=None, start_sample=None, num_samples=None,
+                    window_length_s=None, window_length_samples=None, overlap=0.5, window=('tukey', 0.25)):
+        """"""
+        Does a series of FFTs from `start_s` or `start_sample` for `duration_s` or `num_samples`.
+        Effectively, transforms a slice of the AudioSegment into the frequency domain across different
+        time bins.
+
+        .. code-block:: python
+
+            # Example for plotting a spectrogram using this function
+            import audiosegment
+            import matplotlib.pyplot as plt
+
+            #...
+            seg = audiosegment.from_file(""somebodytalking.wav"")
+            freqs, times, amplitudes = seg.spectrogram(window_length_s=0.03, overlap=0.5)
+            amplitudes = 10 * np.log10(amplitudes + 1e-9)
+
+            # Plot
+            plt.pcolormesh(times, freqs, amplitudes)
+            plt.xlabel(""Time in Seconds"")
+            plt.ylabel(""Frequency in Hz"")
+            plt.show()
+
+        .. image:: images/spectrogram.png
+
+        :param start_s: The start time. Starts at the beginning if neither this nor `start_sample` is specified.
+        :param duration_s: The duration of the spectrogram in seconds. Goes to the end if neither this nor
+                           `num_samples` is specified.
+        :param start_sample: The index of the first sample to use. Starts at the beginning if neither this nor
+                             `start_s` is specified.
+        :param num_samples: The number of samples in the spectrogram. Goes to the end if neither this nor
+                            `duration_s` is specified.
+        :param window_length_s: The length of each FFT in seconds. If the total number of samples in the spectrogram
+                                is not a multiple of the window length in samples, the last window will be zero-padded.
+        :param window_length_samples: The length of each FFT in number of samples. If the total number of samples in the
+                                spectrogram is not a multiple of the window length in samples, the last window will
+                                be zero-padded.
+        :param overlap: The fraction of each window to overlap.
+        :param window: See Scipy's spectrogram-function_.
+                       This parameter is passed as-is directly into the Scipy spectrogram function. It's documentation is reproduced here:
+                       Desired window to use. If window is a string or tuple, it is passed to get_window to generate the window values,
+                       which are DFT-even by default. See get_window for a list of windows and required parameters.
+                       If window is array_like it will be used directly as the window and its length must be
+                       `window_length_samples`.
+                       Defaults to a Tukey window with shape parameter of 0.25.
+        :returns: Three np.ndarrays: The frequency values in Hz (the y-axis in a spectrogram), the time values starting
+                  at start time and then increasing by `duration_s` each step (the x-axis in a spectrogram), and
+                  the dB of each time/frequency bin as a 2D array of shape [len(frequency values), len(duration)].
+        :raises ValueError: If `start_s` and `start_sample` are both specified, if `duration_s` and `num_samples` are both
+                            specified, if the first window's duration plus start time lead to running off the end
+                            of the AudioSegment, or if `window_length_s` and `window_length_samples` are either
+                            both specified or if they are both not specified.
+
+        .. _spectrogram-function: https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.spectrogram.html
+        """"""
+        if start_s is not None and start_sample is not None:
+            raise ValueError(""Only one of start_s and start_sample may be specified."")
+        if duration_s is not None and num_samples is not None:
+            raise ValueError(""Only one of duration_s and num_samples may be specified."")
+        if window_length_s is not None and window_length_samples is not None:
+            raise ValueError(""Only one of window_length_s and window_length_samples may be specified."")
+        if window_length_s is None and window_length_samples is None:
+            raise ValueError(""You must specify a window length, either in window_length_s or in window_length_samples."")
+
+        # Determine the start sample
+        if start_s is None and start_sample is None:
+            start_sample = 0
+        elif start_s is not None:
+            start_sample = int(round(start_s * self.frame_rate))
+
+        # Determine the number of samples
+        if duration_s is None and num_samples is None:
+            num_samples = len(self.get_array_of_samples()) - int(start_sample)
+        elif duration_s is not None:
+            num_samples = int(round(duration_s * self.frame_rate))
+
+        # Determine the number of samples per window
+        if window_length_s is not None:
+            window_length_samples = int(round(window_length_s * self.frame_rate))
+
+        # Check validity of number of samples
+        if start_sample + num_samples > len(self.get_array_of_samples()):
+            raise ValueError(""The combination of start and duration will run off the end of the AudioSegment object."")
+
+        # Create a Numpy Array out of the correct samples
+        arr = self.to_numpy_array()[start_sample:start_sample+num_samples]
+
+        # Use Scipy spectrogram and return
+        fs, ts, sxx = signal.spectrogram(arr, self.frame_rate, scaling='spectrum', nperseg=window_length_samples,
+                                             noverlap=int(round(overlap * window_length_samples)),
+                                             mode='magnitude', window=window)
+        return fs, ts, sxx
+
+
+3. FUNCTION DESCRIPTION
+------------------------------------------------------------
+The detected function(s) are:
+
+spectrogram
+
+The detected processing pattern is:
+
+Linear Traversal / Aggregation
+
+
+4. INPUT PARAMETERS
+------------------------------------------------------------
+duration_s, num_samples, overlap, self, start_s, start_sample, window, window_length_s, window_length_samples
+
+
+5. FUNCTION CALLS
+------------------------------------------------------------
+ValueError, get_array_of_samples, int, len, round, spectrogram, to_numpy_array
+
+
+6. IMPORTS
+------------------------------------------------------------
+No imports detected.
+
+
+7. CODE STRUCTURE
+------------------------------------------------------------
+Loops detected: 0
+Conditions detected: 10
+Return statements: 1
+Recursive: No
+
+
+8. ALGORITHM / PROCESSING PATTERN
+------------------------------------------------------------
+Linear Traversal / Aggregation
+
+Explanation:
+The code processes values sequentially and performs an accumulation or aggregation operation.
+
+
+9. INPUT → PROCESSING → OUTPUT
+------------------------------------------------------------
+INPUT:
+The program receives duration_s, num_samples, overlap, self, start_s, start_sample, window, window_length_s, window_length_samples as input.
+
+PROCESSING:
+The program processes the input using the detected 'Linear Traversal / Aggregation' pattern.
+
+OUTPUT:
+The function produces an output using a return statement.
+
+
+10. HOW THE CODE WORKS
+------------------------------------------------------------
+The following explanation is generated from the
+structural analysis of the Python code:
+
+1. The function accepts the input parameters 'self', 'start_s', 'duration_s', 'start_sample', 'num_samples', 'window_length_s', 'window_length_samples', 'overlap', 'window'.
+2. The code checks whether 'the calculated value' is true.
+3. The code checks whether 'the calculated value' is true.
+4. The code checks whether 'the calculated value' is true.
+5. The code checks whether 'the calculated value' is true.
+6. The code checks whether 'the calculated value' is true.
+7. The variable 'start_sample' is initialized with 0.
+8. If the condition is false, the alternative branch is executed.
+9. The code checks whether 'start_s comparison None' is true.
+10. The variable 'start_sample' is initialized with int().
+11. The code checks whether 'the calculated value' is true.
+12. The variable 'num_samples' is initialized with len() - int().
+13. If the condition is false, the alternative branch is executed.
+14. The code checks whether 'duration_s comparison None' is true.
+15. The variable 'num_samples' is initialized with int().
+16. The code checks whether 'window_length_s comparison None' is true.
+17. The variable 'window_length_samples' is initialized with int().
+18. The code checks whether 'start_sample + num_samples > len()' is true.
+19. The variable 'arr' is initialized with to_numpy_array()[...].
+20. The variable 'variable' is initialized with spectrogram().
+21. The function returns the calculated value.
+
+
+11. TIME COMPLEXITY
+------------------------------------------------------------
+O(1) - no loops or recursion detected
+
+Explanation:
+The estimated time complexity is O(1), meaning no input-dependent loop or recursion was detected.
+
+
+12. SPACE COMPLEXITY
+------------------------------------------------------------
+O(1) - no input-sized auxiliary structure detected
+
+Explanation:
+The code does not show an obvious input-sized auxiliary data structure, so its estimated auxiliary space usage is constant.
+
+
+============================================================
+                    END OF REPORT
+============================================================
+",0,0,0,0,0
+RRZE-HPC/kerncraft,kerncraft/kernel.py,symbol_pos_int,"def symbol_pos_int(*args, **kwargs):
+    """"""Create a sympy.Symbol with positive and integer assumptions.""""""
+    kwargs.update({'positive': True,
+                   'integer': True})
+    return sympy.Symbol(*args, **kwargs)",Create a sympy.Symbol with positive and integer assumptions.,['symbol_pos_int'],[],[],"['Symbol', 'update']",[],0.0,0.0,1.0,False,O(1) - no loops or recursion detected,O(1) - no input-sized auxiliary structure detected,Basic Processing,False,False,False,False,False,False,False,0.0,0.0,[],False,False,False,False,,"
+============================================================
+             PYTHON CODE INTELLIGENCE REPORT
+============================================================
+
+1. CODE OVERVIEW
+------------------------------------------------------------
+The provided Python code contains 1 function(s).
+
+Function(s):
+symbol_pos_int
+
+
+2. SOURCE CODE
+------------------------------------------------------------
+def symbol_pos_int(*args, **kwargs):
+    """"""Create a sympy.Symbol with positive and integer assumptions.""""""
+    kwargs.update({'positive': True,
+                   'integer': True})
+    return sympy.Symbol(*args, **kwargs)
+
+
+3. FUNCTION DESCRIPTION
+------------------------------------------------------------
+The detected function(s) are:
+
+symbol_pos_int
+
+The detected processing pattern is:
+
+Basic Processing
+
+
+4. INPUT PARAMETERS
+------------------------------------------------------------
+No parameters detected.
+
+
+5. FUNCTION CALLS
+------------------------------------------------------------
+Symbol, update
+
+
+6. IMPORTS
+------------------------------------------------------------
+No imports detected.
+
+
+7. CODE STRUCTURE
+------------------------------------------------------------
+Loops detected: 0
+Conditions detected: 0
+Return statements: 1
+Recursive: No
+
+
+8. ALGORITHM / PROCESSING PATTERN
+------------------------------------------------------------
+Basic Processing
+
+Explanation:
+The code performs basic operations without detected loops, recursion, or specialized algorithmic patterns.
+
+
+9. INPUT → PROCESSING → OUTPUT
+------------------------------------------------------------
+INPUT:
+No explicit function input parameters were detected.
+
+PROCESSING:
+The program processes the input using the detected 'Basic Processing' pattern.
+
+OUTPUT:
+The function produces an output using a return statement.
+
+
+10. HOW THE CODE WORKS
+------------------------------------------------------------
+The following explanation is generated from the
+structural analysis of the Python code:
+
+1. The function does not require input parameters.
+2. The code calls the 'update()' function.
+3. The function returns Symbol().
+
+
+11. TIME COMPLEXITY
+------------------------------------------------------------
+O(1) - no loops or recursion detected
+
+Explanation:
+The estimated time complexity is O(1), meaning no input-dependent loop or recursion was detected.
+
+
+12. SPACE COMPLEXITY
+------------------------------------------------------------
+O(1) - no input-sized auxiliary structure detected
+
+Explanation:
+The code does not show an obvious input-sized auxiliary data structure, so its estimated auxiliary space usage is constant.
+
+
+============================================================
+                    END OF REPORT
+============================================================
+",0,0,0,0,0
+xtuml/pyxtuml,xtuml/load.py,load_metamodel,"def load_metamodel(resource):
+    '''
+    Load and return a metamodel from a *resource*. The *resource* may be either
+    a filename, or a list of filenames.
+    
+    Usage example:
+    
+    >>> metamodel = xtuml.load_metamodel(['schema.sql', 'data.sql'])
+    '''
+    if isinstance(resource, str):
+        resource = [resource]
+        
+    loader = ModelLoader()
+    for filename in resource:
+        loader.filename_input(filename)
+    
+    return loader.build_metamodel()","Load and return a metamodel from a *resource*. The *resource* may be either
+    a filename, or a list of filenames.
+    
+    Usage example:
+    
+    >>> metamodel = xtuml.load_metamodel(['schema.sql', 'data.sql'])",['load_metamodel'],['resource'],"['loader', 'resource']","['ModelLoader', 'build_metamodel', 'filename_input', 'isinstance']",[],1.0,1.0,1.0,False,O(n) - single loop traversal detected,O(1) - no input-sized auxiliary structure detected,Loop-based Processing,True,False,False,False,False,False,False,1.0,1.0,[],False,False,False,False,,"
+============================================================
+             PYTHON CODE INTELLIGENCE REPORT
+============================================================
+
+1. CODE OVERVIEW
+------------------------------------------------------------
+The provided Python code contains 1 function(s).
+
+Function(s):
+load_metamodel
+
+
+2. SOURCE CODE
+------------------------------------------------------------
+def load_metamodel(resource):
+    '''
+    Load and return a metamodel from a *resource*. The *resource* may be either
+    a filename, or a list of filenames.
+    
+    Usage example:
+    
+    >>> metamodel = xtuml.load_metamodel(['schema.sql', 'data.sql'])
+    '''
+    if isinstance(resource, str):
+        resource = [resource]
+        
+    loader = ModelLoader()
+    for filename in resource:
+        loader.filename_input(filename)
+    
+    return loader.build_metamodel()
+
+
+3. FUNCTION DESCRIPTION
+------------------------------------------------------------
+The detected function(s) are:
+
+load_metamodel
+
+The detected processing pattern is:
+
+Loop-based Processing
+
+
+4. INPUT PARAMETERS
+------------------------------------------------------------
+resource
+
+
+5. FUNCTION CALLS
+------------------------------------------------------------
+ModelLoader, build_metamodel, filename_input, isinstance
+
+
+6. IMPORTS
+------------------------------------------------------------
+No imports detected.
+
+
+7. CODE STRUCTURE
+------------------------------------------------------------
+Loops detected: 1
+Conditions detected: 1
+Return statements: 1
+Recursive: No
+
+
+8. ALGORITHM / PROCESSING PATTERN
+------------------------------------------------------------
+Loop-based Processing
+
+Explanation:
+The code processes data iteratively using a loop.
+
+
+9. INPUT → PROCESSING → OUTPUT
+------------------------------------------------------------
+INPUT:
+The program receives resource as input.
+
+PROCESSING:
+The program processes the input using the detected 'Loop-based Processing' pattern.
+
+OUTPUT:
+The function produces an output using a return statement.
+
+
+10. HOW THE CODE WORKS
+------------------------------------------------------------
+The following explanation is generated from the
+structural analysis of the Python code:
+
+1. The function accepts the input parameter 'resource'.
+2. The code checks whether 'isinstance()' is true.
+3. The variable 'resource' is initialized with the calculated value.
+4. The variable 'loader' is initialized with ModelLoader().
+5. The code traverses resource one element at a time using 'filename'.
+6. The code calls the 'filename_input()' function.
+7. The function returns build_metamodel().
+
+
+11. TIME COMPLEXITY
+------------------------------------------------------------
+O(n) - single loop traversal detected
+
+Explanation:
+The estimated time complexity is O(n). The code contains a single detected traversal, so processing can grow approximately linearly with the input size.
+
+
+12. SPACE COMPLEXITY
+------------------------------------------------------------
+O(1) - no input-sized auxiliary structure detected
+
+Explanation:
+The code does not show an obvious input-sized auxiliary data structure, so its estimated auxiliary space usage is constant.
+
+
+============================================================
+                    END OF REPORT
+============================================================
+",0,0,0,0,0
+cloud9ers/gurumate,environment/lib/python2.7/site-packages/IPython/core/inputsplitter.py,EscapedTransformer._tr_help,"def _tr_help(line_info):
+        ""Translate lines escaped with: ?/??""
+        # A naked help line should just fire the intro help screen
+        if not line_info.line[1:]:
+            return 'get_ipython().show_usage()'
+        
+        return _make_help_call(line_info.ifun, line_info.esc, line_info.pre)",Translate lines escaped with: ?/??,['_tr_help'],['line_info'],[],['_make_help_call'],[],0.0,1.0,2.0,False,O(1) - no loops or recursion detected,O(1) - no input-sized auxiliary structure detected,Basic Processing,False,False,False,False,False,False,False,0.0,0.0,[],False,False,False,False,,"
+============================================================
+             PYTHON CODE INTELLIGENCE REPORT
+============================================================
+
+1. CODE OVERVIEW
+------------------------------------------------------------
+The provided Python code contains 1 function(s).
+
+Function(s):
+_tr_help
+
+
+2. SOURCE CODE
+------------------------------------------------------------
+def _tr_help(line_info):
+        ""Translate lines escaped with: ?/??""
+        # A naked help line should just fire the intro help screen
+        if not line_info.line[1:]:
+            return 'get_ipython().show_usage()'
+        
+        return _make_help_call(line_info.ifun, line_info.esc, line_info.pre)
+
+
+3. FUNCTION DESCRIPTION
+------------------------------------------------------------
+The detected function(s) are:
+
+_tr_help
+
+The detected processing pattern is:
+
+Basic Processing
+
+
+4. INPUT PARAMETERS
+------------------------------------------------------------
+line_info
+
+
+5. FUNCTION CALLS
+------------------------------------------------------------
+_make_help_call
+
+
+6. IMPORTS
+------------------------------------------------------------
+No imports detected.
+
+
+7. CODE STRUCTURE
+------------------------------------------------------------
+Loops detected: 0
+Conditions detected: 1
+Return statements: 2
+Recursive: No
+
+
+8. ALGORITHM / PROCESSING PATTERN
+------------------------------------------------------------
+Basic Processing
+
+Explanation:
+The code performs basic operations without detected loops, recursion, or specialized algorithmic patterns.
+
+
+9. INPUT → PROCESSING → OUTPUT
+------------------------------------------------------------
+INPUT:
+The program receives line_info as input.
+
+PROCESSING:
+The program processes the input using the detected 'Basic Processing' pattern.
+
+OUTPUT:
+The function produces an output using a return statement.
+
+
+10. HOW THE CODE WORKS
+------------------------------------------------------------
+The following explanation is generated from the
+structural analysis of the Python code:
+
+1. The function accepts the input parameter 'line_info'.
+2. The code checks whether 'the calculated value' is true.
+3. The function returns 'get_ipython().show_usage()'.
+4. The function returns _make_help_call().
+
+
+11. TIME COMPLEXITY
+------------------------------------------------------------
+O(1) - no loops or recursion detected
+
+Explanation:
+The estimated time complexity is O(1), meaning no input-dependent loop or recursion was detected.
+
+
+12. SPACE COMPLEXITY
+------------------------------------------------------------
+O(1) - no input-sized auxiliary structure detected
+
+Explanation:
+The code does not show an obvious input-sized auxiliary data structure, so its estimated auxiliary space usage is constant.
+
+
+============================================================
+                    END OF REPORT
+============================================================
+",0,0,0,0,0

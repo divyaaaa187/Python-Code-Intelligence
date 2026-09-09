@@ -1,0 +1,10 @@
+Metric,Score
+Analysis Success Rate,99.2
+ROUGE-1,12.64
+ROUGE-2,12.17
+ROUGE-L,12.64
+Function Description Accuracy,5.0
+Parameter Identification Accuracy,5.0
+Algorithm Detection Accuracy,5.0
+Complexity Analysis Accuracy,5.0
+Overall Documentation Quality,5.0

@@ -1,0 +1,106 @@
+
+============================================================
+             PYTHON CODE INTELLIGENCE REPORT
+============================================================
+
+1. CODE OVERVIEW
+------------------------------------------------------------
+The provided Python code contains 1 function(s).
+
+Function(s):
+factorial
+
+
+2. SOURCE CODE
+------------------------------------------------------------
+def factorial(n):
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)
+
+
+3. FUNCTION DESCRIPTION
+------------------------------------------------------------
+The detected function(s) are:
+
+factorial
+
+The detected processing pattern is:
+
+Recursive Algorithm
+
+
+4. INPUT PARAMETERS
+------------------------------------------------------------
+n
+
+
+5. FUNCTION CALLS
+------------------------------------------------------------
+factorial
+
+
+6. IMPORTS
+------------------------------------------------------------
+No imports detected.
+
+
+7. CODE STRUCTURE
+------------------------------------------------------------
+Loops detected: 0
+Conditions detected: 1
+Return statements: 2
+Recursive: Yes
+
+
+8. ALGORITHM / PROCESSING PATTERN
+------------------------------------------------------------
+Recursive Algorithm
+
+Explanation:
+The function solves the problem recursively by calling itself with a modified input. A base condition is used to stop the recursive process.
+
+
+9. INPUT -> PROCESSING -> OUTPUT
+------------------------------------------------------------
+INPUT:
+The program receives n as input.
+
+PROCESSING:
+The program processes the input using the detected 'Recursive Algorithm' pattern.
+
+OUTPUT:
+The function produces an output using a return statement.
+
+
+10. HOW THE CODE WORKS
+------------------------------------------------------------
+The following explanation is generated from the
+structural analysis of the Python code:
+
+1. The function accepts the input parameter 'n'.
+2. The function uses recursion, meaning it calls itself with a modified input.
+3. The function first checks the base condition 'n <= 1'.
+4. The function returns 1.
+5. If the base condition is not reached, the function calls itself with a reduced or modified input and uses the returned result.
+
+
+11. TIME COMPLEXITY
+------------------------------------------------------------
+Requires recurrence analysis - recursive function detected
+
+Explanation:
+The code contains recursion. The exact time complexity requires recurrence analysis because the number and structure of recursive calls determine the execution growth.
+
+
+12. SPACE COMPLEXITY
+------------------------------------------------------------
+Depends on recursion depth - recursive call stack detected
+
+Explanation:
+The space requirement depends on the detected operation and may require additional analysis.
+
+
+============================================================
+                    END OF REPORT
+============================================================

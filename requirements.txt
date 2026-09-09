@@ -1,0 +1,9 @@
+datasets
+pandas
+numpy
+transformers==4.57.1
+torch
+reportlab
+rouge-score
+nltk
+pytest

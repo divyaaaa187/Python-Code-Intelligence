@@ -1,0 +1,39 @@
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Testing / tooling cache
+.pytest_cache/
+.coverage
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local Python files
+get-pip.py
+
+# Large/local datasets
+data/raw/
+data/processed/
+
+# Trained models
+models/
+
+# Temporary files
+*.tmp
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+# Large processed dataset
+data/processed/
+
+# Experimental CodeT5 models/checkpoints
+outputs/codet5_20k/
+outputs/codet5_test/
