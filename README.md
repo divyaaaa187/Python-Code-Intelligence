@@ -1,14 +1,8 @@
-\# D\*CODE — Python Code Intelligence
+ # D*CODE — Python Code Intelligence
 
+# Understand Python code beyond its syntax.
 
-
-\*\*Understand Python code beyond its syntax.\*\*
-
-
-
-D\*CODE is a Python Code Intelligence platform designed to analyze Python programs, uncover their internal behavior, and transform complex code analysis results into structured, beginner-friendly explanations.
-
-
+D*CODE is a Python Code Intelligence platform designed to analyze Python programs, uncover their internal behavior, and transform complex code analysis results into structured, beginner-friendly explanations.
 
 It combines static code analysis, control flow visualization, data flow tracking, complexity analysis, and AI-assisted explanations to help developers understand how their Python programs work.
 
@@ -18,35 +12,19 @@ Watch D*CODE in action!
 
 [▶ Watch D*CODE Demo](demo/Dcode_demo_recording.mp4)
 
-\---
 
-
-
-\## Overview
-
-
+# Overview
 
 Understanding a Python program involves more than reading its syntax. Developers need to understand how data moves, how functions interact, how objects change, how decisions influence execution, and how different parts of a program connect.
 
-
-
-D\*CODE addresses this challenge through a collection of static analysis techniques and an interactive web interface.
-
-
+# D*CODE addresses this challenge through a collection of static analysis techniques and an interactive web interface.
 
 Users can submit Python code and receive a detailed analysis report containing structural insights, execution-related information, complexity measurements, and Control Flow Graphs (CFGs).
 
-
-
 The platform also generates downloadable PDF reports for documentation and learning purposes.
 
-
-
-\## Key Features
-
-
-
-\### 1. Comprehensive Python Code Analysis
+# Key Features
+## 1. Comprehensive Python Code Analysis
 
 \- Python source code parsing and structural analysis.
 
@@ -66,9 +44,7 @@ The platform also generates downloadable PDF reports for documentation and learn
 
 \- Code quality insights.
 
-
-
-\### 2. Control Flow Graph Visualization
+## 2. Control Flow Graph Visualization
 
 \- Generates Control Flow Graphs for Python programs.
 
@@ -76,9 +52,7 @@ The platform also generates downloadable PDF reports for documentation and learn
 
 \- Helps understand the logical structure of functions and programs.
 
-
-
-\### 3. Complexity Analysis
+## 3. Complexity Analysis
 
 \- Estimates time complexity.
 
@@ -90,9 +64,7 @@ The platform also generates downloadable PDF reports for documentation and learn
 
 \- Identifies decision points.
 
-
-
-\### 4. AI-Assisted Code Explanations
+## 4. AI-Assisted Code Explanations
 
 \- Uses Groq-powered language model integration.
 
@@ -102,13 +74,9 @@ The platform also generates downloadable PDF reports for documentation and learn
 
 \- Uses static analyzer results as the factual foundation for explanations.
 
-
-
-\### 5. Structured Analysis Reports
+## 5. Structured Analysis Reports
 
 D\*CODE generates a detailed report with 13 sections:
-
-
 
 1\. Code Overview
 
@@ -136,9 +104,7 @@ D\*CODE generates a detailed report with 13 sections:
 
 13\. Control Flow Graph
 
-
-
-\### 6. PDF Report Generation
+## 6. PDF Report Generation
 
 \- Generates downloadable PDF reports.
 
@@ -146,9 +112,7 @@ D\*CODE generates a detailed report with 13 sections:
 
 \- Supports Control Flow Graph visualizations in reports.
 
-
-
-\### 7. Interactive Web Dashboard
+## 7. Interactive Web Dashboard
 
 \- Code input and analysis interface.
 
@@ -161,52 +125,41 @@ D\*CODE generates a detailed report with 13 sections:
 \- PDF viewing and downloading.
 
 
-
-\---
-
-
-
-\## Technology Stack
+## Technology Stack
 
 
 
-| Component | Technology |
+| Component                         | Technology                                  |
 
-|---|---|
+|-----------------------------------|---------------------------------------------|
 
-| Programming Language | Python |
+| Programming Language              | Python                                      |
 
-| Frontend | React.js |
+| Frontend                          | React.js                                    |
 
-| Frontend Build Tool | Vite |
+| Frontend Build Tool               | Vite                                        |
 
-| Backend | FastAPI |
+| Backend                           | FastAPI                                     |
 
-| Code Analysis | Python AST and custom static analyzers |
+| Code Analysis                     | Python AST and custom static analyzers      |
 
-| AI Integration | Groq API |
+| AI Integration                    | Groq API                                    |
 
-| Language Model | openai/gpt-oss-20b |
+| Language Model                    | openai/gpt-oss-20b                          |
 
-| Graph Visualization | Graphviz |
+| Graph Visualization               | Graphviz                                    |
 
-| PDF Generation | ReportLab |
+| PDF Generation                    | ReportLab                                   |
 
-| Testing | Pytest |
+| Testing                           | Pytest                                      |
 
-| Version Control | Git and GitHub |
-
-
-
-\---
+| Version Control                   | Git and GitHub                              |
 
 
 
-\## System Architecture
 
-
-
-D\*CODE follows a modular architecture that separates the user interface, backend services, static analysis engine, explanation layer, and report generation.
+## System Architecture
+# D*CODE follows a modular architecture that separates the user interface, backend services, static analysis engine, explanation layer, and report generation.
 
 
 
@@ -280,14 +233,8 @@ D\*CODE follows a modular architecture that separates the user interface, backen
 
 
 
-\### Analysis Modules
-
-
-
+## Analysis Modules
 The analysis engine consists of specialized modules covering:
-
-
-
 \- Source parsing
 
 \- Program structure
@@ -318,19 +265,9 @@ The analysis engine consists of specialized modules covering:
 
 
 
-\*\*Design principle:\*\* Static analysis is the source of technical findings. The AI explanation layer focuses on making those findings understandable rather than replacing the underlying analysis.
+# Design principle: Static analysis is the source of technical findings. The AI explanation layer focuses on making those findings understandable rather than replacing the underlying analysis.
 
-
-
-\---
-
-
-
-\## Project Structure
-
-
-
-```text
+## Project Structure
 
 D\_CODE/
 
@@ -366,29 +303,15 @@ D\_CODE/
 
 └── README.md
 
-```
 
-
-
-\---
-
-
-
-\## Getting Started
+# Getting Started
 
 
 
 Follow these steps to run D\*CODE locally.
 
-
-
-\### Prerequisites
-
-
-
+## Prerequisites
 Make sure you have installed:
-
-
 
 \- Python 3.11 or later
 
@@ -398,12 +321,7 @@ Make sure you have installed:
 
 \- Graphviz
 
-
-
-\### 1. Clone the Repository
-
-
-
+## 1. Clone the Repository
 ```bash
 
 git clone https://github.com/divyaaaa187/Python-Code-Intelligence.git
@@ -411,16 +329,8 @@ git clone https://github.com/divyaaaa187/Python-Code-Intelligence.git
 cd Python-Code-Intelligence
 
 ```
-
-
-
-\### 2. Set Up the Python Environment
-
-
-
+## 2. Set Up the Python Environment
 Create a virtual environment:
-
-
 
 ```bash
 
@@ -428,108 +338,58 @@ python -m venv .venv
 
 ```
 
-
-
 Activate it on Windows PowerShell:
-
-
-
 ```powershell
 
 .venv\\Scripts\\Activate.ps1
 
 ```
 
-
-
 Install the Python dependencies:
-
-
-
 ```bash
 
 pip install -r requirements.txt
 
 ```
 
-
-
-\### 3. Configure the Groq API
-
-
-
+## 3. Configure the Groq API
 Create a `.env` file in the project root if your local setup uses environment-file loading.
 
-
-
 Add:
-
-
-
 ```env
 
 GROQ\_API\_KEY=your\_groq\_api\_key
 
 ```
 
-
-
 Replace the placeholder with your own API key.
+# Important: Never commit your `.env` file or expose your API key publicly.
 
-
-
-\*\*Important:\*\* Never commit your `.env` file or expose your API key publicly.
-
-
-
-\### 4. Start the Backend
-
-
+## 4. Start the Backend
 
 From the project root:
-
-
-
 ```bash
 
 python -m uvicorn backend.app:app --reload
 
 ```
 
-
-
 The backend will be available at:
-
-
-
 ```text
 
 http://127.0.0.1:8000
 
 ```
 
-
-
 FastAPI documentation:
-
-
-
 ```text
 
 http://127.0.0.1:8000/docs
 
 ```
 
-
-
-\### 5. Start the Frontend
-
-
-
+## 5. Start the Frontend
 Open another terminal:
-
-
-
 ```bash
 
 cd frontend
@@ -540,109 +400,66 @@ npm run dev
 
 ```
 
-
-
 The frontend will be available at:
-
-
-
 ```text
 
 http://localhost:5173
 
 ```
 
-
-
-You can now open D\*CODE in your browser and start analyzing Python programs.
-
-
-
+# You can now open D\*CODE in your browser and start analyzing Python programs.
 \---
 
-
-
-\## Running Tests
-
-
-
+# Running Tests
 D\*CODE uses Pytest for automated testing.
-
-
-
 From the project root, execute:
-
-
-
 ```bash
 
 pytest -v
 
 ```
 
+# This runs the available test suite for the analysis modules and supporting components.
 
-
-This runs the available test suite for the analysis modules and supporting components.
-
-
-
-\---
-
-
-
-\## Current Project Status
-
-
-
+# Current Project Status
 The core D\*CODE analysis platform is implemented.
 
+| Feature                     | Status                        |
 
+|-----------------------------|-------------------------------|
 
-| Feature | Status |
+| Python Static Analysis      | Completed                     |
 
-|---|---|
+| Integrated Analysis Engine  | Completed                     |
 
-| Python Static Analysis | Completed |
+| Data Flow Analysis          | Completed                     |
 
-| Integrated Analysis Engine | Completed |
+| Points-to Analysis          | Completed                     |
 
-| Data Flow Analysis | Completed |
+| Object Mutation Analysis    | Completed                     |
 
-| Points-to Analysis | Completed |
+| Interprocedural Analysis    | Completed                     |
 
-| Object Mutation Analysis | Completed |
+| Control Flow Graphs         | Completed                     |
 
-| Interprocedural Analysis | Completed |
+| Complexity Analysis         | Completed                     |
 
-| Control Flow Graphs | Completed |
+| Program Slicing             | Completed                     |
 
-| Complexity Analysis | Completed |
+| AI-Assisted Explanations    | Completed                     |
 
-| Program Slicing | Completed |
+| Interactive Web Dashboard   | Completed                     |
 
-| AI-Assisted Explanations | Completed |
+| PDF Report Generation       | Completed                     |
 
-| Interactive Web Dashboard | Completed |
+| Persistent Analysis History | Planned                       |
 
-| PDF Report Generation | Completed |
-
-| Persistent Analysis History | Planned |
-
-| Saved Reports Management | Planned |
-
-
-
-\---
+| Saved Reports Management    | Planned                       |
 
 
 
-\## Future Improvements
-
-
-
+# Future Improvements
 Potential future development includes:
-
-
 
 \- Persistent analysis history using a database.
 
@@ -655,45 +472,15 @@ Potential future development includes:
 \- Further improvements to the user experience.
 
 
-
-\---
-
-
-
-\## Why D\*CODE?
-
-
-
-D\*CODE aims to make program understanding more accessible by connecting multiple dimensions of code analysis in one platform.
-
+# Why D\*CODE?
+# D*CODE aims to make program understanding more accessible by connecting multiple dimensions of code analysis in one platform.
 
 
 Instead of simply identifying what a Python program contains, it helps explain how the program is structured, how information flows through it, how its components interact, and how its logic can be understood.
 
+# D*CODE — From Code to Understanding.
 
-
-\*\*D\*CODE — From Code to Understanding.\*\*
-
-
-
-\---
-
-
-
-\## Author
-
-
-
-\*\*Divya\*\*
-
-
-
-B.Tech — Artificial Intelligence and Data Science
-
-
-
-GitHub: \[@divyaaaa187](https://github.com/divyaaaa187)
-
-
-
-\---
+# Author
+# Divya
+# B.Tech — Artificial Intelligence and Data Science
+# GitHub: \[@divyaaaa187](https://github.com/divyaaaa187)
