@@ -1,0 +1,54 @@
+project: D*CODE
+benchmark_version: 1.0
+
+categories:
+  - Data Flow
+  - Control Flow
+  - Complexity
+  - Structural Analysis
+  - Interprocedural Analysis
+  - Scope Resolution
+  - CFG
+  - Code Quality
+  - Integration
+
+difficulty_levels:
+  - BASIC
+  - INTERMEDIATE
+  - ADVANCED
+  - STRESS
+
+failure_types:
+  - CRASH
+  - WRONG_VALUE
+  - FALSE_NEGATIVE
+  - FALSE_POSITIVE
+  - MISSING_FEATURE
+  - INCORRECT_FLOW
+  - PERFORMANCE
+
+tests:
+
+  - test_id: test_data_flow.py::test_simple_assignment
+    category: Data Flow
+    difficulty: BASIC
+    expected: Correct variable dependencies
+    failure_type: WRONG_VALUE
+
+  - test_id: test_data_flow.py::test_loop_carried_dependency
+    category: Data Flow
+    difficulty: ADVANCED
+    expected: Correct loop-carried dependencies
+    failure_type: INCORRECT_FLOW
+
+  - test_id: test_control_flow.py::test_nested_conditions
+    category: Control Flow
+    difficulty: INTERMEDIATE
+    expected: Correct nested branch representation
+    failure_type: INCORRECT_FLOW
+
+  - test_id: test_complexity.py::test_nested_loops
+    category: Complexity
+    difficulty: ADVANCED
+    expected: Correct complexity estimate
+    failure_type: WRONG_VALUE
