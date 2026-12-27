@@ -12,7 +12,11 @@ D\*CODE is a Python Code Intelligence platform designed to analyze Python progra
 
 It combines static code analysis, control flow visualization, data flow tracking, complexity analysis, and AI-assisted explanations to help developers understand how their Python programs work.
 
+## 🎥 Project Demonstration
 
+Watch D*CODE in action!
+
+[▶ Watch D*CODE Demo](demo/Dcode_demo_recording.mp4)
 
 \---
 
